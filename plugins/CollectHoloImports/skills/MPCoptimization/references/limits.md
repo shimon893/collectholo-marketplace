@@ -21,7 +21,7 @@ Observed: the minute window is rolling (earlier calls in the same minute counted
 
 | Tool | Input cap | Output cap | Notes |
 |---|---|---|---|
-| `search_cards` | `pageSize` <= **250** (251 rejected), `page` <= 1000, `query` <= 200 chars | up to 250 cards/page | `totalCount` tells if more pages exist. 1 query for "Psyduck" returned all **118** prints (EN/JA/ZH...). ~85 tokens per card. Results have **no variants and no prices**. |
+| `search_cards` | `pageSize` <= **250** (251 rejected), `page` <= 1000, `query` <= 200 chars | up to 250 cards/page | `totalCount` tells if more pages exist. 1 query for a popular Pokemon returned all ~**120** prints (EN/JA/ZH...). ~85 tokens per card. Results have **no variants and no prices**. |
 | `resolve_order_lines` | `lines` <= **25** (26 rejected), each <= 300 chars; `limit` (candidates per line) <= **10** | 1..10 candidates per line | Fuzzy. Pass `game` for non-Pokemon. Takes `lang` for en/de/it/ja/zh. |
 | `list_holdings` | `limit` <= **100**, `offset` <= 50 000 | 100 holdings/page | Header gives `totalCount`, `totalQuantity`, `totalValueEur` for the **whole filter** even with `limit=1`. Filters: `query`, `setId`, `game`, `bucket`, `languageCode`, `minUnitPriceEur`, `maxUnitPriceEur`, `collectionId`; sort: value_desc/asc, unit_price_desc, name_asc, added_desc. ~190 tokens per holding. |
 | `portfolio_breakdown` | `limit` <= **50** | <= 50 rows | `groupBy` set or top_holdings; optional `collectionId`. |
@@ -40,7 +40,7 @@ Observed: the minute window is rolling (earlier calls in the same minute counted
 | `sealed_lookup search` | `pageSize` <= 100, `page` <= 100 | | |
 | `catalog_lists sets` | no paging | English Pokemon: ~240 sets, ~6k tokens | `includeChinese/includeJapanese=false` to shrink. Some sets have `id: null` (cannot be addressed by derivation). |
 | `list_events` | `limit` <= 100 | | Europe only, default window today..+90d. |
-| `diy_masterset_lookup kind=cards` | `query` >= 2 chars | all matching cards (30 for "Psyduck", ~250 tokens each) | Authoritative `variants` + `variantLanguages` per card. The best variant/language validator. `kind=options` returns nothing for the `pokemon` dex field. |
+| `diy_masterset_lookup kind=cards` | `query` >= 2 chars | all matching cards (~30 cards per popular Pokemon, ~250 tokens each) | Authoritative `variants` + `variantLanguages` per card. The best variant/language validator. `kind=options` returns nothing for the `pokemon` dex field. |
 | `manage_transaction add_cost` (PRO) | 1 cost per call | | General cost (`collectionId`) or per-holding (`itemId`); identical cost within 10 min needs `confirm:true`. |
 | `sealed_lookup kind=contents` | 1 product | ~7k tokens | Components + break-up value vs sealed price. Counts toward the 20/min single-price bucket. |
 | `graded_lookup kind=psa_pop` | 1 card | ~1.5k tokens | Per language and print, counts per grade. |

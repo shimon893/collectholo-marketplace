@@ -2,7 +2,7 @@
 """Turn a TCGCollector collection CSV into CollectHolo-ready order batches
 WITHOUT spending any MCP calls. Python 3.8+, standard library only.
 
-- Derives externalProductId as <setId>-<number>[-JA|-KO|-ZHT|-ZH] from data/sets.csv
+- Derives externalProductId as <setId>-<number>[-JA|-KO|-ZHT|-ZH] from ../MPCoptimization/data/sets.csv
   (English, Japanese, Korean, Traditional/Simplified Chinese). Thai/Indonesian are
   reported as not writable via the MCP.
 - Maps TCGCollector variant / condition / language names to CollectHolo codes.
@@ -17,7 +17,7 @@ WITHOUT spending any MCP calls. Python 3.8+, standard library only.
 The script never talks to CollectHolo.
 
 Example:
-  python prepare_import.py --csv collection.csv --name-regex Psyduck --out out
+  python prepare_import.py --csv collection.csv --name-regex "Pikachu" --out out   # --name-regex is an optional card-name filter
 """
 import argparse
 import csv
@@ -29,7 +29,8 @@ import sys
 from collections import Counter, OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_SETS = os.path.join(HERE, "..", "data", "sets.csv")
+# set list is CollectHolo data shared by every importer skill: lives in the MPCoptimization skill
+DEFAULT_SETS = os.path.join(HERE, "..", "..", "MPCoptimization", "data", "sets.csv")
 
 EM_DASH = "—"
 

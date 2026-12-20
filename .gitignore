@@ -4,3 +4,6 @@ out/
 *.csv
 !plugins/*/skills/*/data/*.csv
 .claude/settings.local.json
+
+# private working notes (test log, to-do) - local only
+docs/

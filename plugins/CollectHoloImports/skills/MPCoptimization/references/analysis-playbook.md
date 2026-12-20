@@ -53,7 +53,7 @@ Definition skeleton (`version:2`):
  "manualTargets":[],"exclusions":[],"alternativeGroups":[]}
 ```
 - Fields: game, catalog, language, set, series, release_year (`2023` or `2020:2026`), rarity, artist, pokemon (dex id as string), variant, supertype, subtype, type. Option values: `diy_masterset_lookup kind=options catalog=pokemon nameContains=...`.
-- `progressMode`: `each_language` (every language is its own goal; slot counts multiply, e.g. 431 slots / 108 cards) vs `any_language` (one language per card is enough; e.g. 72 slots / 39 cards for English Psyduck).
+- `progressMode`: `each_language` (every language is its own goal; slot counts multiply, e.g. 431 slots / 108 cards) vs `any_language` (one language per card is enough; e.g. 72 slots / 39 cards for the English prints of one Pokemon).
 - **`preview` writes nothing** and returns totals + the first 20 slots; use it to size a goal before `save`. Max 20 mastersets/account; `delete` needs `confirm:true`.
 - Progress counts holdings in **all** portfolios.
 - Use `manualTargets` / `add_cards` (<=200 cards/call) as a bulk "wanted list" instead of `add_to_wishlist`.
