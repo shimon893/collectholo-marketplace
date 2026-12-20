@@ -121,6 +121,19 @@ def map_variant(v, set_id, has_first_ed=False):
     return None
 
 
+# (set-list language, TCGCollector name) -> CollectHolo set name. Best guesses: run with --variants to verify.
+ALIAS_LANG = {
+    ("ja", "scarlet & violet 151"): "pokémon card 151",
+    ("ja", "scarlet & violet promos"): "scarlet & violet promos",
+    ("zh", "shining synergy (shower)"): "shining synergy (bath)",
+    ("zh", "happy set: trainer's pokémon"): "trainers' pokémon happy set",
+    ("zh-hant", "scarlet & violet promos"): "sv-p traditional chinese promos",
+    ("zh-hant", "mega evolution promos"): "m-p traditional chinese promos",
+    ("zh-hant", "sword & shield promos"): "s-p traditional chinese promos",
+    ("zh-hant", "sun & moon promos"): "sm-p traditional chinese promos",
+}
+
+
 def load_sets(path):
     """name(lower) -> list of (id, lang). Names are unique in the live list, but stay defensive."""
     sets = {}
@@ -134,19 +147,24 @@ def find_set(sets, name, set_lang):
     """Resolve a TCGCollector expansion name to a CollectHolo set id for one catalog language.
     Returns (id, None) or (None, reason)."""
     key = name.strip().lower()
-    candidates = [ALIAS.get(key, key).lower()]
-    if candidates[0].startswith("ex "):
-        candidates.append(candidates[0][3:])
+    # per-language alias first, then the exact name in the target language, then the (English) alias
+    candidates = []
+    if (set_lang, key) in ALIAS_LANG:
+        candidates.append(ALIAS_LANG[(set_lang, key)])
+    candidates.append(key)
+    candidates.append(ALIAS.get(key, key).lower())
+    if candidates[-1].startswith("ex "):
+        candidates.append(candidates[-1][3:])
     if set_lang == "zh-hant":
-        candidates.append(candidates[0] + " (traditional chinese)")
+        candidates.append(key + " (traditional chinese)")
     for c in candidates:
         hits = [i for i, l in sets.get(c, []) if l == set_lang]
         if len(hits) == 1:
             return hits[0], None
         if len(hits) > 1:
             return None, "ambiguous-set"
-        if sets.get(c):
-            return None, "needs-search (set exists only in another language catalog)"
+    if any(sets.get(c) for c in candidates):
+        return None, "needs-search (set exists only in another language catalog)"
     return None, "needs-search (set name not in sets.csv)"
 
 
