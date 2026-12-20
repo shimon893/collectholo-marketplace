@@ -14,7 +14,7 @@ Western translations of an English card keep the same id; only `languageCode` ch
 (or just try: an unavailable language returns `{"code":"language_unavailable","availableLanguages":[...]}`).
 
 ### TCGCollector expansion name -> CollectHolo set name
-TCGCollector and CollectHolo name sets differently. Alias table used by `prepare-import.ps1`:
+TCGCollector and CollectHolo name sets differently. Alias table used by `prepare_import.py`:
 
 | TCGCollector | CollectHolo (`data/sets-en.csv`) |
 |---|---|
@@ -45,7 +45,12 @@ The server stores whatever string you send and **does not check it against the c
 | Promo, Non-holo (single-print promos) | `normal` | basep-20 |
 | Cosmos Holo (promos) | `holofoil` | mep-7 |
 | Play! Pokemon Prize Pack, Non-holo / Cosmos Holo | `playPokemonStamp` / `playPokemonStampHolofoil` | me2pt5-39 prints |
-| Expansion Stamp Holo, Build-A-Bear, Detective Pikachu Stamp, Jumbo Size, Prerelease, Holiday Calendar, Tinsel/Cracked Ice Holo, Rocket Reverse Holo, 30th Anniversary | **no known code** | ex7-70 only has normal + reverseHolofoil |
+| Build-A-Bear Workshop | `buildABearStamp` | sm1-28 (`diy_masterset_lookup kind=cards`) |
+| Expansion Stamp Holo, Detective Pikachu Stamp, Jumbo Size, Prerelease, Holiday Calendar, Tinsel/Cracked Ice Holo, Rocket Reverse Holo, 30th Anniversary | **no known code** | ex7-70 only has normal + reverseHolofoil; others unchecked - look the card up with `diy_masterset_lookup kind=cards` |
+
+**Source of truth for variants and languages:** `diy_masterset_lookup kind=cards catalog=pokemon query=<name>` returns every matching card with
+`variants` and `variantLanguages` (e.g. `me2pt5-39`: normal, energyReverseHolofoil, loveBallReverseHolofoil, playPokemonStamp, playPokemonStampHolofoil;
+`normal` also exists in `pt`, the stamps do not). Prefer it over guessing; one call per Pokemon.
 
 For exotic prints: report them as unmapped, offer the base print or a skip. Do not invent a code.
 Prices fall back to the standard print when a variant has no price (`priceNote: "No price for this variant yet"`).

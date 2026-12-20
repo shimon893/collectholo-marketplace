@@ -34,10 +34,26 @@ Identifiers (portfolio, order, holding ids) are deliberately omitted.
 | 20 | Masterset `preview` with `manualTargets` incl. a fake id | Fake id silently dropped -> `totalCards` is an id validator; `firstSlots` capped at 20 |
 | 21 | Masterset `save` -> `add_cards` (4 cards incl. a fake) -> `delete` | OK; `changes.added` counts the fake, `totalCards` does not. Temp masterset deleted |
 | 22 | `graded_lookup definitions` | 469 rows / 86 KB, no filter |
-| 23 | `scripts/prepare-import.ps1` on the full 8,512-row CSV | ~2 s, 6,762 order lines / 6,937 units in 68 batches of 100, est. 225 MCP calls; 149 International rows unmapped with reasons (exotic variants, sets without ids). Psyduck only: 219 lines, 39 distinct ids, est. 17 calls |
+| 23 | `scripts/prepare_import.py` (Python 3.13) on the full 8,512-row CSV | ~2 s, 6,763 order lines / 6,938 units in 68 batches of 100, 20 validation chunks, est. 225 MCP calls; 148 International rows unmapped with reasons. Psyduck only: 220 lines, 39 distinct ids, est. 17 calls. Output identical to the earlier PowerShell version except Build-A-Bear, now mapped |
 
-## Not tested (documented from schemas only)
-- `add_to_wishlist` (irreversible - no remove tool), `manage_transaction add_cost/update_cost/delete_cost` (PRO), `unconfirm`, `cancel`.
-- `sealed_lookup`, `graded_lookup price / psa_pop`, `diy_masterset_lookup`.
-- Importing Japanese / Korean / Chinese prints (ids not derivable offline), exotic variants (stamps, prerelease...).
-- Hourly (500) and daily (2000) limits - not approached (about 120 MCP calls in the whole session).
+### Second session (PRO account)
+
+| # | Test | Result |
+|---|---|---|
+| 24 | `manage_transaction add_cost` general (`collectionId`) and on a holding (`itemId`) | Both OK; item cost raised that holding's cost basis by exactly the amount (2.20 -> 22.20 EUR) |
+| 25 | `update_cost` amount + notes, `delete_cost confirm:true` | OK; deleting an item cost also voided its purchase row |
+| 26 | `manage_order unconfirm` (partial receipt) | OK; the holding for that receipt disappeared and the line returned to open |
+| 27 | Sealed pre-order (`kind:"preorder"`, `expectedDeliveryDate`) -> `cancel` -> `delete` | OK; order lines accept `sealed-...` ids |
+| 28 | `sealed_lookup search` / `contents` | search 3 products; contents: 11 components, break-up value vs sealed price (`deltaPct`) ~ 7k tokens |
+| 29 | `graded_lookup price` with `gradingDefinitionId` | 1 call, EUR price + `isEstimate` |
+| 30 | `graded_lookup psa_pop` | Per language and print (unlimited / firstEdition / unspecified), counts per grade, ~1.5k tokens |
+| 31 | `diy_masterset_lookup kind=options` with `nameContains` | Empty for `pokemon` (the dex id filter field has no option list) |
+| 32 | `diy_masterset_lookup kind=cards catalog=pokemon query=Psyduck language=en` | 30 cards in one call with `variants` and `variantLanguages` per card. Discovered `buildABearStamp` |
+| 33 | `add_to_wishlist` (1 card) | OK `{added, id, quantity}`. No remove tool: the entry has to be deleted in the app |
+| 34 | `manage_holding update note=` / `add note=` | update rejects `note`; add stores it on the purchase |
+
+## Not tested
+- Hourly (500) and daily (2000) limits - not approached.
+- Importing Japanese / Korean / Chinese prints (ids not derivable offline) and the few exotic variants still unmapped (stamps, prerelease...).
+- `sealed_lookup` for other games, `catalog_lists` for other games, `list_events` filters beyond `game`/`limit`.
+- Whether write tools count against the global 50/min bucket (assumed, not measured).

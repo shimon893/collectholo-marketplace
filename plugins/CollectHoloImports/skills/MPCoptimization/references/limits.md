@@ -40,6 +40,10 @@ Observed: the minute window is rolling (earlier calls in the same minute counted
 | `sealed_lookup search` | `pageSize` <= 100, `page` <= 100 | | |
 | `catalog_lists sets` | no paging | English Pokemon: ~240 sets, ~6k tokens | `includeChinese/includeJapanese=false` to shrink. Some sets have `id: null` (cannot be addressed by derivation). |
 | `list_events` | `limit` <= 100 | | Europe only, default window today..+90d. |
+| `diy_masterset_lookup kind=cards` | `query` >= 2 chars | all matching cards (30 for "Psyduck", ~250 tokens each) | Authoritative `variants` + `variantLanguages` per card. The best variant/language validator. `kind=options` returns nothing for the `pokemon` dex field. |
+| `manage_transaction add_cost` (PRO) | 1 cost per call | | General cost (`collectionId`) or per-holding (`itemId`); identical cost within 10 min needs `confirm:true`. |
+| `sealed_lookup kind=contents` | 1 product | ~7k tokens | Components + break-up value vs sealed price. Counts toward the 20/min single-price bucket. |
+| `graded_lookup kind=psa_pop` | 1 card | ~1.5k tokens | Per language and print, counts per grade. |
 | `list_diy_mastersets` | max **20 mastersets** per account | | `includeDefinitions` adds full definitions. |
 | `manage_diy_masterset` | `cards` <= **200** per add/remove/exclude call; definition <= 5 nesting levels, <= 100 conditions | `firstSlots` shows only **20 slots** | Saves wait up to ~25 s; call again with the same args if not ready. Fake card ids count in `changes.added` but not in `totalCards`. |
 | `diy_masterset_progress` | `pageSize` in {10, 20, 50, 100} | | `filter` missing/collected/all, `search`. |

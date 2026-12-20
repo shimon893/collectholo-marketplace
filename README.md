@@ -32,7 +32,7 @@ plugins/CollectHoloImports/
     references/limits.md                   every limit and token cost, tool by tool
     references/id-and-variant-mapping.md   TCGCollector -> CollectHolo ids, variants, conditions, grades
     references/analysis-playbook.md        "how to ask" for collection analysis
-    scripts/prepare-import.ps1             offline CSV -> order batches (0 MCP calls)
+    scripts/prepare_import.py              offline CSV -> order batches + id-validation chunks (0 MCP calls)
     data/sets-en.csv                       English Pokemon set id <-> name (from catalog_lists)
 docs/test-log.md                           what was tested in the sandbox portfolio and the results
 ```
@@ -92,23 +92,23 @@ Full table, token costs and planning formulas: [`references/limits.md`](plugins/
 
 ## Development
 - Test only in a sandbox portfolio (this repo's tests used a portfolio named `Test`). Never run destructive actions against real portfolios.
-- `scripts/prepare-import.ps1` needs only Windows PowerShell 5.1+; it never contacts CollectHolo.
+- `scripts/prepare_import.py` needs only Python 3.8+ (standard library, any OS); it never contacts CollectHolo.
+  `python prepare_import.py --csv collection.csv --name-regex Psyduck --out out --batch-size 50`
+  (`--use-price-as-cost` imports the CSV price as unit cost - it is a market price, off by default).
 - Refresh `data/sets-en.csv` when new sets appear: `catalog_lists kind=sets includeChinese=false includeJapanese=false`.
 - `.gitignore` excludes `sample_data/`, `out/` and all CSVs except the bundled set list, so personal collection exports are never committed.
 
-## Publishing to GitHub
+## Publishing changes
 ```powershell
-cd collectholo-marketplace
-git init -b main
-git add .
-git commit -m "CollectHolo marketplace: CollectHoloImports + MPCoptimization skill"
-git remote add origin https://github.com/shimon893/collectholo-marketplace.git
-git push -u origin main
+git add -A
+git commit -m "<message>"
+git push
 ```
+Run `claude plugin validate .` before pushing. Bump `version` in `plugin.json` and `marketplace.json` when behaviour changes so installed copies update.
 
 ## Known gaps / next
 - Japanese / Korean / Chinese ids are not derived offline (search by name once per Pokemon, match in memory).
-- Variant codes for exotic prints (expansion stamps, Build-A-Bear, prerelease, Holiday Calendar...) are unknown; the script reports them as unmapped.
+- Variant codes for some exotic prints (expansion stamps, prerelease, Holiday Calendar...) are unknown; the script reports them as unmapped. Look them up per card with `diy_masterset_lookup kind=cards`.
 - Other TCGs (One Piece, Lorcana...) share the tools (`game=`) but have no id-derivation data yet.
 - Wishlist-via-masterset was verified only for create / add / delete on a temporary masterset.
 

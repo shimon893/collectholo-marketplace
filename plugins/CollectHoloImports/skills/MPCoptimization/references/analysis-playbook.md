@@ -20,7 +20,9 @@ Everything here was exercised against the live server on 2026-12-20.
 | "Price of a card I don't own" | `get_card_price` (add `history_days<=30` only when asked) | 20/min, 1000/day. |
 | "Price trend of one card" | `get_card_price history_days=N history_condition="Near Mint"` | Do not also call `card_lookup price_history` - same data. |
 | "Is a slab worth grading / PSA pop?" | `graded_lookup kind=price` (needs `externalProductId` + `company`+`grade` or definition id), `kind=psa_pop` | Owned slabs: `list_holdings bucket=graded` already prices them. |
-| "Sealed vs singles" | `sealed_lookup kind=search`, then `kind=contents` | contents = loose-vs-sealed delta. |
+| "Sealed vs singles" | `sealed_lookup kind=search`, then `kind=contents` | contents = components priced individually (`breakUpTotalEur`) vs `sealedPriceEur` and `deltaPct` (an Ascended Heroes ETB broke up ~16% below its sealed price). |
+| "How rare is my slab?" | `graded_lookup kind=psa_pop externalProductId=... language_code=en` | One snapshot per print (e.g. unlimited / firstEdition): counts per grade 1..10 and `total`. |
+| "Total spend incl. grading, shipping, accessories" | `list_transactions type=cost` + `portfolio_summary` (`generalCostsEur`, cost basis) | Item costs (`manage_transaction add_cost itemId=`) raise that holding's cost basis; general costs stay in `generalCostsEur`. |
 | "Cost per card / what did I pay / sales" | `list_transactions` (filters: `itemId`, `externalProductId`, dates, type) | <=100 rows/call, 1000 deep. |
 | "Open orders / pre-orders" | `list_orders status=open [kind=preorder]` | ~250 tokens per line. |
 | "Where can I trade/buy in person?" | `list_events country=DE game=pokemon` | Europe only; default next 90 days; 252 events in window -> always pass filters. |
