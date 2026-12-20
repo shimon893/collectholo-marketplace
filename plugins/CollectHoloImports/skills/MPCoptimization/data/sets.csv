@@ -1,0 +1,878 @@
+id,name,lang
+sv3pt5,151,en
+30th-P-01,30th Anniversary Celebration Promos,en
+cel30,30th Celebration,en
+cel30cc,30th Celebration Classic Collection,en
+30thDC,30th Celebration Deluxe Deck Sets,en
+xy7,Ancient Origins,en
+ecard2,Aquapolis,en
+pl4,Arceus,en
+me2pt5,Ascended Heroes,en
+swsh10,Astral Radiance,en
+swsh10tg,Astral Radiance Trainer Gallery,en
+base1,Base,en
+base4,Base Set 2,en
+swsh5,Battle Styles,en
+bp,Best of Game,en
+bw1,Black & White,en
+zsv10pt5,Black Bolt,en
+bw7,Boundaries Crossed,en
+xy9,BREAKpoint,en
+xy8,BREAKthrough,en
+swsh9,Brilliant Stars,en
+swsh9tg,Brilliant Stars Trainer Gallery,en
+sm3,Burning Shadows,en
+bwp,BW Black Star Promos,en
+col1,Call of Legends,en
+cel25,Celebrations,en
+cel25c,Celebrations: Classic Collection,en
+sm7,Celestial Storm,en
+swsh35,Champion's Path,en
+me4,Chaos Rising,en
+swsh6,Chilling Reign,en
+sm12,Cosmic Eclipse,en
+sm4,Crimson Invasion,en
+swsh12pt5,Crown Zenith,en
+swsh12pt5gg,Crown Zenith Galarian Gallery,en
+ex14,Crystal Guardians,en
+bw5,Dark Explorers,en
+swsh3,Darkness Ablaze,en
+me6,Delta Reign,en
+ex11,Delta Species,en
+ex8,Deoxys,en
+sv10,Destined Rivals,en
+det1,Detective Pikachu,en
+dp1,Diamond & Pearl,en
+dc1,Double Crisis,en
+dpp,DP Black Star Promos,en
+ex3,Dragon,en
+ex15,Dragon Frontiers,en
+sm75,Dragon Majesty,en
+dv1,Dragon Vault,en
+bw6,Dragons Exalted,en
+ex9,Emerald,en
+bw2,Emerging Powers,en
+xy12,Evolutions,en
+swsh7,Evolving Skies,en
+tk1,EX Trainer Kit 1: Latias & Latios,en
+tk2,EX Trainer Kit 2: Plusle & Minun,en
+ecard1,Expedition Base Set,en
+xy10,Fates Collide,en
+ex6,FireRed & LeafGreen,en
+xy2,Flashfire,en
+me7,Flowing Fists,en
+sm6,Forbidden Light,en
+base3,Fossil,en
+xy3,Furious Fists,en
+swsh8,Fusion Strike,en
+g1,Generations,en
+dp4,Great Encounters,en
+sm2,Guardians Rising,en
+gym2,Gym Challenge,en
+gym1,Gym Heroes,en
+hgss1,HeartGold & SoulSilver,en
+hsp,HGSS Black Star Promos,en
+sm115,Hidden Fates,en
+sma,Hidden Fates Shiny Vault,en
+ex5,Hidden Legends,en
+ex13,Holon Phantoms,en
+hgss4,HS—Triumphant,en
+hgss3,HS—Undaunted,en
+hgss2,HS—Unleashed,en
+sv9,Journey Together,en
+base2,Jungle,en
+xy0,Kalos Starter Set,en
+ex12,Legend Maker,en
+base6,Legendary Collection,en
+bw11,Legendary Treasures,en
+dp6,Legends Awakened,en
+swsh11,Lost Origin,en
+swsh11tg,Lost Origin Trainer Gallery,en
+sm8,Lost Thunder,en
+dp5,Majestic Dawn,en
+mcd11,McDonald's Collection 2011,en
+mcd12,McDonald's Collection 2012,en
+mcd14,McDonald's Collection 2014,en
+mcd15,McDonald's Collection 2015,en
+mcd16,McDonald's Collection 2016,en
+mcd17,McDonald's Collection 2017,en
+mcd18,McDonald's Collection 2018,en
+mcd19,McDonald's Collection 2019,en
+mcd21,McDonald's Collection 2021,en
+mcd22,McDonald's Collection 2022,en
+mcd23,McDonald's Collection 2023,en
+mcd24,McDonald's Collection 2024,en
+mcd26,McDonald's Collection 2026,en
+me1,Mega Evolution,en
+mep,Mega Evolution Black Star Promos,en
+mee,Mega Evolution Energies,en
+mfb,My First Battle,en
+dp2,Mysterious Treasures,en
+neo4,Neo Destiny,en
+neo2,Neo Discovery,en
+neo1,Neo Genesis,en
+neo3,Neo Revelation,en
+bw4,Next Destinies,en
+np,Nintendo Black Star Promos,en
+bw3,Noble Victories,en
+sv3,Obsidian Flames,en
+sv2,Paldea Evolved,en
+sv4pt5,Paldean Fates,en
+sv4,Paradox Rift,en
+me3,Perfect Order,en
+me2,Phantasmal Flames,en
+xy4,Phantom Forces,en
+pwc2000,Pikachu World Collection 2000,en
+me5,Pitch Black,en
+bw10,Plasma Blast,en
+bw9,Plasma Freeze,en
+bw8,Plasma Storm,en
+pl1,Platinum,en
+ppt,Player Placement Trainer Promos,en
+kwb2004,Poké Card Creator Pack,en
+paa2015,Pokémon Art Academy Competition,en
+fut20,Pokémon Futsal Collection,en
+pgo,Pokémon GO,en
+ru1,Pokémon Rumble,en
+clb,Pokémon TCG Classic - Blastoise,en
+clc,Pokémon TCG Classic - Charizard,en
+clv,Pokémon TCG Classic - Venusaur,en
+pop1,POP Series 1,en
+pop2,POP Series 2,en
+pop3,POP Series 3,en
+pop4,POP Series 4,en
+pop5,POP Series 5,en
+pop6,POP Series 6,en
+pop7,POP Series 7,en
+pop8,POP Series 8,en
+pop9,POP Series 9,en
+ex16,Power Keepers,en
+xy5,Primal Clash,en
+sv8pt5,Prismatic Evolutions,en
+swsh2,Rebel Clash,en
+pl2,Rising Rivals,en
+xy6,Roaring Skies,en
+ex1,Ruby & Sapphire,en
+sp_zh,S-P Promotional cards,en
+ex2,Sandstorm,en
+sv1,Scarlet & Violet,en
+svp,Scarlet & Violet Black Star Promos,en
+sve,Scarlet & Violet Energies,en
+dp3,Secret Wonders,en
+swsh45,Shining Fates,en
+swsh45sv,Shining Fates Shiny Vault,en
+sm35,Shining Legends,en
+sv6pt5,Shrouded Fable,en
+swsh12,Silver Tempest,en
+swsh12tg,Silver Tempest Trainer Gallery,en
+ecard3,Skyridge,en
+smp,SM Black Star Promos,en
+smp_zh,SM-P Promotional cards,en
+si1,Southern Islands,en
+xy11,Steam Siege,en
+sv7,Stellar Crown,en
+dp7,Stormfront,en
+sm1,Sun & Moon,en
+pl3,Supreme Victors,en
+sv8,Surging Sparks,en
+svp_zh,SV-P Promotional cards,en
+swsh1,Sword & Shield,en
+swshp,SWSH Black Star Promos,en
+ex4,Team Magma vs Team Aqua,en
+base5,Team Rocket,en
+ex7,Team Rocket Returns,en
+sm9,Team Up,en
+sv5,Temporal Forces,en
+tot23,Trick or Trade BOOster Bundle 2023,en
+tot24,Trick or Trade BOOster Bundle 2024,en
+sv6,Twilight Masquerade,en
+sm5,Ultra Prism,en
+sm10,Unbroken Bonds,en
+sm11,Unified Minds,en
+ex10,Unseen Forces,en
+swsh4,Vivid Voltage,en
+rsv10pt5,White Flare,en
+basep,Wizards Black Star Promos,en
+proto1998,Wizards Prototypes (1998),en
+xy1,XY,en
+xyp,XY Black Star Promos,en
+tkxy3,XY Trainer Kit: Latias & Latios,en
+tkxy4,XY Trainer Kit: Pikachu Libre & Suicune,en
+tkxy1,XY Trainer Kit: Sylveon & Noivern,en
+mc10_ja,10th Movie Commemoration Set,ja
+mc11_ja,11th Movie Commemoration Set,ja
+swsh8a_ja,25th Anniversary Collection,ja
+s8a_p_ja,25th Anniversary Edition,ja
+s8ag_ja,25th Anniversary Golden Box,ja
+m6apd_ja,30th Celebration Premium Deck Set Espeon & Umbreon,ja
+m5_ja,Abyss Eye,ja
+adv1_ja,ADV Expansion Pack,ja
+advp_ja,ADV Promos,ja
+pt4_ja,Advent of Arceus,ja
+sm2l_ja,Alolan Moonlight,ja
+sm12_ja,Alter Genesis,ja
+swsh4_ja,Amazing Volt Tackle,ja
+sv4k_ja,Ancient Roar,ja
+advaq_ja,Aqua Deck Kit,ja
+agf_ja,Arceus LV.X Deck: Grass & Fire,ja
+alp_ja,Arceus LV.X Deck: Lightning & Psychic,ja
+smd_ja,Ash vs Team Rocket Deck Kit,ja
+m7_ja,Aura Seeker,ja
+exs1a_ja,Aurora Ripples,ja
+sm4s_ja,Awakened Heroes,ja
+neo3_ja,Awakening Legends,ja
+xy10_ja,Awakening Psychic King,ja
+xy7_ja,Bandit Ring,ja
+ecard1_ja,Base Expansion Pack,ja
+dp2b_ja,Bastiodon the Defender,ja
+svi_greninja_ja,Battle Academy - Greninja ex Deck,ja
+svi_lucario_ja,Battle Academy - Lucario ex Deck,ja
+svi_pikachu_ja,Battle Academy - Pikachu ex Deck,ja
+svi_sprigatito_ja,Battle Academy - Sprigatito ex Deck,ja
+bgs_v_ja,Battle Gift Set - Thundurus Deck,ja
+bgs_t_ja,Battle Gift Set - Tornadus Deck,ja
+sv9_ja,Battle Partners,ja
+svn_ja,Battle Partners Deck Build Box,ja
+swsh9a_ja,Battle Region,ja
+btv_ja,Battle Theme Deck Victini,ja
+pt3_ja,Beat of the Frontier,ja
+hs_m_ja,Beginning Set - Oshawott Deck,ja
+hs_t_ja,Beginning Set - Snivy Deck,ja
+hs_p_ja,Beginning Set - Tepig Deck,ja
+hsp_m_ja,Beginning Set Pikachu Version - Oshawott Deck,ja
+hsp_t_ja,Beginning Set Pikachu Version - Snivy Deck,ja
+hsp_p_ja,Beginning Set Pikachu Version - Tepig Deck,ja
+hsplus_m_ja,Beginning Set Plus - Oshawott Deck,ja
+hsplus_t_ja,Beginning Set Plus - Snivy Deck,ja
+hsplus_p_ja,Beginning Set Plus - Tepig Deck,ja
+bwp_ja,Black & White Promos,ja
+sv11b_ja,Black Bolt JP,ja
+bw1b_ja,Black Collection,ja
+bdk_ja,Black Deck Kit,ja
+bkb_ja,Black Kyurem EX Battle Strength Deck,ja
+kk_ja,Blastoise & Kyurem EX Combo Deck,ja
+bk_ja,Blastoise Battle Starter Deck,ja
+sek_ja,Blastoise VMAX Starter Set,ja
+xy8b_ja,Blue Shock,ja
+swsh7r_ja,Blue Sky Stream,ja
+pt2_ja,Bonds to the End of Time,ja
+20th_ja,BREAK Starter Pack: 20th Anniversary,ja
+smk_ja,Brock & Misty Trainer Battle Decks,ja
+gym2_ja,Challenge from the Darkness,ja
+sm6b_ja,Champion Road,ja
+dpt3sl_ja,Charizard SP Half Deck,ja
+scr_ja,Charizard VMAX Starter Set,ja
+so_ja,Charizard VSTAR vs Rayquaza VMAX Special Deck Set,ja
+svjp_ja,Chien-Pao ex Battle Master Deck,ja
+l3_ja,Clash at the Summit,ja
+pcg2_ja,Clash of the Blue Sky,ja
+sv2d_ja,Clay Burst,ja
+bkc_ja,Cobalion Battle Strength Deck,ja
+bw6c_ja,Cold Flare,ja
+sm1m_ja,Collection Moon,ja
+sm1s_ja,Collection Sun,ja
+xy1x_ja,Collection X,ja
+xy1y_ja,Collection Y,ja
+sv5a_ja,Crimson Haze,ja
+neo2_ja,Crossing the Ruins...,ja
+xy11c_ja,Cruel Traitor,ja
+dp5c_ja,Cry from the Mysterious,ja
+sv5m_ja,Cyber Judge,ja
+sm8a_ja,Dark Order,ja
+swsh10a_ja,Dark Phantasma,ja
+bw4_ja,Dark Rush,ja
+sm3n_ja,Darkness that Consumes Light,ja
+neo4_ja,"Darkness, and to Light...",ja
+dp4d_ja,Dawn Dash,ja
+pcgs01_ja,Deoxys Constructed Starter Deck,ja
+dpted_ja,Dialga DPt Half Deck,ja
+dp3d_ja,Dialga LV.X Constructed Standard Deck,ja
+dpp_ja,Diamond & Pearl Promos,ja
+sm10_ja,Double Blaze,ja
+bw5d_ja,Dragon Blade,ja
+bw5s_ja,Dragon Blast,ja
+ds1_ja,Dragon Selection,ja
+sm6a_ja,Dragon Storm,ja
+sm11b_ja,Dream League,ja
+pcgs07_ja,Earth's Groudon ex Constructed Starter Deck,ja
+smi_ja,Eevee GX Starter Sets,ja
+swsh6a_ja,Eevee Heroes,ja
+xye_ja,Emboar-EX vs Togekiss-EX Deck Kit,ja
+xyek_ja,Emboar-EX vs Togekiss-EX Deck Kit (Korean),ja
+xy6_ja,Emerald Break,ja
+ep08_ja,Entry Pack '08 and DX,ja
+ebb1_ja,EX Battle Boost,ja
+svd_ja,ex Starter Decks,ja
+sval_ja,ex Starter Set Fuecoco & Ampharos ex,ja
+svom_ja,ex Starter Set Marnie's Morpeko & Grimmsnarl ex,ja
+svc_ja,ex Starter Set Pikachu ex & Pawmot,ja
+svaw_ja,ex Starter Set Quaxly & Mimikyu ex,ja
+svam_ja,ex Starter Set Sprigatito & Lucario ex,ja
+svod_ja,ex Starter Set Steven's Beldum & Metagross ex,ja
+base1_ja,Expansion Pack,ja
+cp6_ja,Expansion Pack 20th Anniversary,ja
+swsh2a_ja,Explosive Walker,ja
+erb_ja,Extra Regulation Box,ja
+sm2p_ja,Facing a New Trial,ja
+sm7b_ja,Fairy Rise,ja
+pcgs04_ja,Feraligatr Constructed Starter Deck,ja
+xy11f_ja,Fever-Burst Fighter,ja
+pcgq5_ja,Fighting Quick Construction Pack,ja
+pcgq2_ja,Fire Quick Construction Pack,ja
+pcg1_ja,Flight of Legends,ja
+advs4_ja,Flygon Constructed Starter Deck,ja
+bw6f_ja,Freeze Bolt,ja
+sm9b_ja,Full Metal Wall,ja
+swsh8_ja,Fusion Arts,ja
+sv4m_ja,Future Flash,ja
+xy5g_ja,Gaia Volcano,ja
+pt1_ja,Galactic's Conquest,ja
+ptgl_ja,Gallade SP Half Deck,ja
+gbr_ja,Garchomp Half Deck,ja
+dpt3sg_ja,Garchomp SP Half Deck,ja
+sgg_ja,Gengar VMAX High-Class Deck,ja
+sm10a_ja,GG End,ja
+dptchimchar_ja,Gift Box DPt - Chimchar Deck,ja
+dptpiplup_ja,Gift Box DPt - Piplup Deck,ja
+dptturtwig_ja,Gift Box DPt - Turtwig Deck,ja
+giftemerald_ja,Gift Box Emerald,ja
+giftlatias_ja,Gift Box Latias ex,ja
+giftlatios_ja,Gift Box Latios ex,ja
+dpteg_ja,Giratina DPt Half Deck,ja
+gd_d_ja,Giratina vs Dialga Deck Kit: Dialga Half Deck,ja
+gd_g_ja,Giratina vs Dialga Deck Kit: Giratina Half Deck,ja
+sv10_ja,Glory of Team Rocket,ja
+neo1_ja,"Gold, Silver, to a New World...",ja
+pcg4_ja,"Golden Sky, Silvery Ocean",ja
+xyf_ja,Golduck BREAK + Palkia-EX Combo Deck,ja
+pcgq1_ja,Grass Quick Construction Pack,ja
+smp2_ja,Great Detective Pikachu,ja
+scd_ja,Grimmsnarl VMAX Starter Set,ja
+gtg_ja,Guren Town Gym,ja
+sm4p_ja,GX Battle Boost,ja
+smh_ja,GX Starter Decks,ja
+sm8b_ja,GX Ultra Shiny,ja
+bw3h_ja,Hail Blizzard,ja
+hcg_ja,Hanada City Gym,ja
+l1hg_ja,HeartGold Collection,ja
+hrdk_ja,Heatran vs Regigigas Deck Kit,ja
+pcg7_ja,Holon Phantom,ja
+pcg6_ja,Holon Research Tower,ja
+pcgm_ja,Holon Research Tower Fire Quarter Deck,ja
+pcgo_ja,Holon Research Tower Lightning Quarter Deck,ja
+pcgn_ja,Holon Research Tower Water Quarter Deck,ja
+sv9a_ja,Hot Air Arena,ja
+szd_ja,Hydreigon Half Deck,ja
+xyb_ja,Hyper Metal Chain Deck,ja
+pcgs09_ja,Imprison! Gardevoir ex Constructed Standard Deck,ja
+swsh11a_ja,Incandescent Arcana,ja
+pti_ja,Infernape SP Half Deck,ja
+m2_ja,Inferno X,ja
+swsh3_ja,Infinity Zone,ja
+sgi_ja,Inteleon VMAX High-Class Deck,ja
+dp6_ja,Intense Fight in the Destroyed Sky,ja
+ipb_ja,Intro Pack Bulbasaur,ja
+ipnc_ja,Intro Pack Neo Chikorita,ja
+ipnt_ja,Intro Pack Neo Totodile,ja
+ips_ja,Intro Pack Squirtle,ja
+sm2k_ja,Islands Await You,ja
+miscpj_ja,J Promos,ja
+swsh6k_ja,Jet-Black Spirit,ja
+kld_ja,Keldeo Battle Strength Deck,ja
+kcg_ja,Kuchiba City Gym,ja
+gym1_ja,Leaders' Stadium,ja
+el_ja,Leafeon Expert Deck,ja
+lp_ja,LEGEND Promos,ja
+swsh3a_ja,Legendary Heartbeat,ja
+cp2_ja,Legendary Shine Collection,ja
+exs1l_ja,Lightning Impact,ja
+pcgq4_ja,Lightning Quick Construction Pack,ja
+swsh11_ja,Lost Abyss,ja
+ll1_ja,Lost Link,ja
+xyh_ja,M Audino-EX Mega Battle Deck,ja
+xya_ja,M Charizard-EX Mega Battle Deck,ja
+mmbp_ja,M Master Deck Build Box Power Style,ja
+mmbs_ja,M Master Deck Build Box Speed Style,ja
+xyd_ja,M Rayquaza-EX Mega Battle Deck,ja
+advmg_ja,Magma Deck Kit,ja
+cp1_ja,Magma Gang VS Aqua Gang: Double Crisis,ja
+exs1m_ja,Magma Heartbeat,ja
+adv4_ja,Magma vs Aqua: Two Ambitions,ja
+bb_ja,Magmortar Battle Starter Deck,ja
+dp4bk_ja,Magmortar vs Electivire Deck Kit,ja
+sv6_ja,Mask of Change,ja
+mdb_ja,Master Deck Build Box EX,ja
+pcgmk1_ja,Master Kit (Bulbasaur),ja
+pcgmks_ja,Master Kit (Side Deck),ja
+pcgmk2_ja,Master Kit (Torchic),ja
+mcd02_ja,McDonald's Pokémon-e Minimum Pack,ja
+m1l_ja,Mega Brave,ja
+m2a_ja,MEGA Dream ex,ja
+mp_ja,Mega Evolution Promos,ja
+mp_ko_ja,Mega Evolution Promos (Korean),ja
+ma_ja,MEGA Premium Trainer Box,ja
+mbd_ja,MEGA Starter Set Mega Diancie ex,ja
+mbg_ja,MEGA Starter Set Mega Gengar ex,ja
+m1s_ja,Mega Symphonia,ja
+m7a_ja,MEGA x MEGA Parade,ja
+bw9_ja,Megalo Cannon,ja
+pcgs03_ja,Meganium Constructed Starter Deck,ja
+meiji_ja,Meiji Pokémon Cards,ja
+advs6_ja,Metagross Constructed Starter Deck,ja
+em_ja,Metagross Expert Deck,ja
+pcggb1_ja,Mew • Lucario Gift Box,ja
+ptm_ja,Mewtwo LV.X Collection Pack,ja
+mgg_ja,Mewtwo vs Genesect Deck Kit: Genesect,ja
+mgm_ja,Mewtwo vs Genesect Deck Kit: Mewtwo,ja
+pcg8_ja,Miracle Crystal,ja
+adv2_ja,Miracle of the Desert,ja
+sm11_ja,Miracle Twin,ja
+pcg5_ja,Mirage Forest,ja
+pcgs06_ja,Mirage's Mew Constructed Starter Deck,ja
+dp4m_ja,Moonlit Pursuit,ja
+mcrp_ja,Movie Commemoration Random Pack,ja
+mcvs_ja,Movie Commemoration VS Pack,ja
+mal_ja,Movie Commemoration VS Pack: Aura's Lucario,ja
+msm_ja,Movie Commemoration VS Pack: Sea's Manaphy,ja
+msd_ja,Movie Commemoration VS Pack: Sky-Splitting Deoxys,ja
+advs3_ja,Mudkip Constructed Starter Deck,ja
+ecard5_ja,Mysterious Mountains,ja
+base3_ja,Mystery of the Fossils,ja
+cp5_ja,Mythical & Legendary Dream Shine Collection,ja
+hsz_m_ja,National Pokedex Beginning Set - Oshawott Deck,ja
+hsz_t_ja,National Pokedex Beginning Set - Snivy Deck,ja
+hsz_p_ja,National Pokedex Beginning Set - Tepig Deck,ja
+neo1pf_ja,Neo Premium File 1,ja
+neo2pf_ja,Neo Premium File 2,ja
+neo3pf_ja,Neo Premium File 3,ja
+sm9a_ja,Night Unison,ja
+sv6a_ja,Night Wanderer,ja
+m3_ja,Nihil Zero,ja
+m4_ja,Ninja Spinner,ja
+ncg_ja,Nivi City Gym,ja
+ubd_ja,Noivern BREAK 30 Card Deck,ja
+snpo_ja,Noivern BREAK Evolution Pack,ja
+pcgs08_ja,Ocean's Kyogre ex Constructed Starter Deck,ja
+pcg9_ja,Offense and Defense of the Furthest Ends,ja
+miscpp_ja,P Promos,ja
+dptep_ja,Palkia DPt Half Deck,ja
+dp3p_ja,Palkia LV.X Constructed Standard Deck,ja
+swsh12_ja,Paradigm Trigger,ja
+sv7a_ja,Paradise Dragona,ja
+pcgp_ja,PCG Promos,ja
+swsh5a_ja,Peerless Fighters,ja
+xy4_ja,Phantom Gate,ja
+dptpika_ja,Pikachu DPt Half Deck,ja
+sm0_ja,Pikachu's New Friends,ja
+bw7_ja,Plasma Gale,ja
+ptp_ja,Platinum Promos,ja
+playp_ja,PLAY Promos,ja
+cp3_ja,PokéKyun Collection,ja
+battleefrlg_ja,Pokémon Battle Card e+ FireRed & LeafGreen,ja
+sv2a_ja,Pokémon Card 151,ja
+clk_ja,Pokémon Card Game Classic - Blastoise & Suicune ex Deck,ja
+cll_ja,Pokémon Card Game Classic - Charizard & Ho-Oh ex Deck,ja
+clf_ja,Pokémon Card Game Classic - Venusaur & Lugia ex Deck,ja
+carddass1_ja,Pokémon Carddass Part 1,ja
+pokeclub1_ja,Pokémon Club Part 1,ja
+phonecard_ja,Pokémon Phone Cards,ja
+vs1_ja,Pokémon VS,ja
+web1_ja,Pokémon Web,ja
+e_starter_deck_ja,Pokémon-e Starter Deck,ja
+ppb_ja,PokéPark Blue,ja
+ppf_ja,PokéPark Forest,ja
+miscppp_ja,PPP Promos,ja
+cp4_ja,Premium Champion Pack,ja
+pcgq6_ja,Psychic Quick Construction Pack,ja
+bw3p_ja,Psycho Drive,ja
+qsgs_ja,Quick Starter Gift Set,ja
+xy9_ja,Rage of the Broken Heavens,ja
+sv3a_ja,Raging Surf,ja
+br_ja,Raichu Battle Starter Deck,ja
+rbd_ja,Raichu BREAK 30 Card Deck,ja
+snpr_ja,Raichu BREAK Evolution Pack,ja
+dp2r_ja,Rampardos the Attacker,ja
+swsh5r_ja,Rapid Strike Master,ja
+rcsd_ja,Rayquaza Constructed Starter Deck,ja
+swsh2_ja,Rebellion Crash,ja
+bw2_ja,Red Collection,ja
+xy8r_ja,Red Flash,ja
+ptr_ja,Regigigas LV.X Collection Pack,ja
+sm11a_ja,Remix Bout,ja
+bkr_ja,Reshiram-EX Battle Strength Deck,ja
+l2_ja,Reviving Legends,ja
+xy3_ja,Rising Fist,ja
+base4_ja,Rocket Gang,ja
+pcg3_ja,Rocket Gang Strikes Back,ja
+smp1_ja,Rockruff Full Power Deck,ja
+sv3_ja,Ruler of the Black Flame,ja
+svf_ja,Ruler of the Black Flame Deck Build Box,ja
+adv3_ja,Rulers of the Heavens,ja
+advs5_ja,Salamence Constructed Starter Deck,ja
+svp_ja,Scarlet & Violet Promos,ja
+svp_ko_ja,Scarlet & Violet Promos (Korean),ja
+sv1s_ja,Scarlet ex,ja
+dp2_ja,Secret of the Lakes,ja
+pts_ja,Shaymin LV.X Collection Pack,ja
+swsh1h_ja,Shield,ja
+dp3_ja,Shining Darkness,ja
+sc1_ja,Shiny Collection,ja
+swsh4a_ja,Shiny Star V,ja
+sv4a_ja,Shiny Treasure ex,ja
+pcgs10_ja,Shockwave! Tyranitar ex Constructed Standard Deck,ja
+sdk_ja,Silver Deck Kit,ja
+swsh6h_ja,Silver Lance,ja
+swsh5i_ja,Single Strike Master,ja
+sm10b_ja,Sky Legend,ja
+sm7_ja,Sky-Splitting Charisma,ja
+swsh7d_ja,Skyscraping Perfection,ja
+sv2p_ja,Snow Hazard,ja
+l1ss_ja,SoulSilver Collection,ja
+swsh10p_ja,Space Juggler,ja
+dp1_ja,Space Time Creation,ja
+mg_ja,Special Deck Set MEGA Mega Feraligatr & Mega Dragonite & Mega Gengar,ja
+sj_ja,Special Deck Set: Zacian & Zamazenta vs Eternatus,ja
+bw8s_ja,Spiral Force,ja
+ecard4_ja,Split Earth,ja
+swsh9_ja,Star Birth,ja
+si_ja,Start Deck 100,ja
+mc_ja,Start Deck 100 Battle Collection,ja
+mp1_ja,Start Deck 100 Battle Collection CoroCiao Version,ja
+sd100cc_ja,Start Deck 100 CoroCoro Comic Version,ja
+svm_ja,Start Deck Generations,ja
+svhk_ja,Starter Deck & Build Set Ancient Koraidon ex,ja
+svhm_ja,Starter Deck & Build Set Future Miraidon ex,ja
+sld_ja,Starter Set Darkrai VSTAR,ja
+mee_ja,Starter Set ex Eevee ex,ja
+mem_ja,Starter Set ex Sprigatito & Meowscarada ex,ja
+mez_ja,Starter Set ex Zorua & Zoroark ex,ja
+sll_ja,Starter Set Lucario VSTAR,ja
+sma_ja,Starter Set SM,ja
+sme_ja,Starter Set Solgaleo-GX & Lunala-GX,ja
+smc_ja,Starter Set Tapu Bulu-GX,ja
+saf_ja,Starter Set V Fighting,ja
+sar_ja,Starter Set V Fire,ja
+sag_ja,Starter Set V Grass,ja
+sal_ja,Starter Set V Lightning,ja
+saw_ja,Starter Set V Water,ja
+l2s_ja,Steelix Constructed Standard Deck,ja
+sv7_ja,Stellar Miracle,ja
+svk_ja,Stellar Miracle Deck Build Box,ja
+svls_ja,Stellar Tera Type Starter Set Ceruledge ex,ja
+svln_ja,Stellar Tera Type Starter Set Sylveon ex,ja
+m6_ja,Storm Emeralda,ja
+sm1p_ja,Strength Expansion Pack Sun & Moon,ja
+sml_ja,Sun & Moon Family Pokémon Card Game,ja
+smp_ja,Sun & Moon Promos,ja
+smp_ko_ja,Sun & Moon Promos (Korean),ja
+sv8_ja,Super Electric Breaker,ja
+xyc_ja,Super Legend Set: Xerneas-EX & Yveltal-EX,ja
+sm8_ja,Super-Burst Impact,ja
+swsh1w_ja,Sword,ja
+sh_ja,Sword & Shield Family Pokémon Card Game,ja
+swshp_ja,Sword & Shield Promos,ja
+miscpt_ja,T Promos,ja
+sm9_ja,Tag Bolt,ja
+smn_ja,TAG TEAM GX Deck Build Box,ja
+smj_ja,TAG TEAM GX Premium Trainer Box,ja
+smm_ja,TAG TEAM GX Starter Sets,ja
+sm12a_ja,TAG TEAM GX: Tag All Stars,ja
+tmcg_ja,Tamamushi City Gym,ja
+pbg_ja,Team Plasma Battle Gift Set,ja
+ppd_ja,Team Plasma's Powered Half Deck,ja
+dp5t_ja,Temple of Anger,ja
+svjl_ja,Terastal Charizard ex Battle Master Deck,ja
+sv8a_ja,Terastal Festival ex,ja
+svem_ja,Terastal Starter Set Mewtwo ex,ja
+svel_ja,Terastal Starter Set Skeledirge ex,ja
+bkt_ja,Terrakion Battle Strength Deck,ja
+xy_ja,The Best of XY,ja
+ecard2_ja,The Town on No Map,ja
+tlvs_ja,Theater Limited VS Pack,ja
+bw8t_ja,Thunder Knuckle,ja
+sm7a_ja,Thunderclap Spark,ja
+xy5t_ja,Tidal Storm,ja
+swsh10d_ja,Time Gazer,ja
+sm3h_ja,To Have Seen the Battle Rainbow,ja
+topsunvs3_ja,Top Battle VS Series 3,ja
+topsun_ja,Topsun,ja
+advs2_ja,Torchic Constructed Starter Deck,ja
+bd_ja,Torterra Battle Starter Deck,ja
+tchp_ja,Traditional Chinese Products,ja
+advs1_ja,Treecko Constructed Starter Deck,ja
+sv1a_ja,Triplet Beat,ja
+pcgs05_ja,Typhlosion Constructed Starter Deck,ja
+l2t_ja,Tyranitar Constructed Standard Deck,ja
+sm5p_ja,Ultra Force,ja
+sm5m_ja,Ultra Moon,ja
+sm5s_ja,Ultra Sun,ja
+smg_ja,Ultra Sun & Ultra Moon Deck Build Boxes,ja
+sm4a_ja,Ultradimensional Beasts,ja
+adv5_ja,Undone Seal,ja
+miscp_ja,Unnumbered Promos,ja
+sd_ja,V Starter Decks,ja
+sp5_ja,V-UNION Special Card Sets,ja
+vnd1_ja,Vending Machine Series 1 (Blue),ja
+vnd2_ja,Vending Machine Series 2 (Red),ja
+vnd3_ja,Vending Machine Series 3 (Green),ja
+svg_ja,Venusaur & Charizard & Blastoise Special Deck Set ex,ja
+sef_ja,Venusaur VMAX Starter Set,ja
+pcgrs_ja,Venusaur/Charizard/Blastoise Random Constructed Starter Decks,ja
+sv1v_ja,Violet ex,ja
+bkv_ja,Virizion Battle Strength Deck,ja
+swsh8b_ja,VMAX Climax,ja
+swsh1a_ja,VMAX Rising,ja
+swsh12a_ja,VSTAR Universe,ja
+spd_ja,VSTAR&VMAX High-Class Deck Deoxys,ja
+spz_ja,VSTAR&VMAX High-Class Deck Zeraora,ja
+pcgq3_ja,Water Quick Construction Pack,ja
+bw1w_ja,White Collection,ja
+sv11w_ja,White Flare JP,ja
+bkw_ja,White Kyurem EX Battle Strength Deck,ja
+xy2_ja,Wild Blaze,ja
+sv5k_ja,Wild Force,ja
+ecard3_ja,Wind from the Sea,ja
+pcg10_ja,World Champions Pack,ja
+wcs23_ja,World Championships 2023 Yokohama Deck: Pikachu,ja
+x30_ja,Xerneas Half Deck,ja
+hxy_g_ja,XY Beginning Set - Chespin Deck,ja
+hxy_r_ja,XY Beginning Set - Fennekin Deck,ja
+hxy_w_ja,XY Beginning Set - Froakie Deck,ja
+xyp_ja,XY Promos,ja
+ycg_ja,Yamabuki City Gym,ja
+y30_ja,Yveltal Half Deck,ja
+bkz_ja,Zekrom-EX Battle Strength Deck,ja
+xyg_ja,Zygarde EX Perfect Battle Deck,ja
+CSVH3C,Altaria & Latios & Infernape & Maushold Happy Set,zh
+CSVH3aC,Altaria & Latios & Infernape & Maushold Happy Set Restock Pack,zh
+CSVH3pC,Altaria & Latios & Infernape & Maushold Happy Set Reward Pack,zh
+CSV1C,"Ancient Times, Future Progress",zh
+CSV6C,Arcane Truth,zh
+CSMAC,Arceus & Dialga & Palkia-GX Advanced Deck Building Gift Box,zh
+CSV5C,Ardent Obsidian,zh
+CSM1.5C,Battle Elite,zh
+CSMPgC,Battle Party Set (Darkness),zh
+CSMPfC,Battle Party Set (Fighting),zh
+CSMPbC,Battle Party Set (Fire),zh
+CSMPaC,Battle Party Set (Grass),zh
+CSMPdC,Battle Party Set (Lightning),zh
+CSMPhC,Battle Party Set (Metal),zh
+CSMPeC,Battle Party Set (Psychic),zh
+CSMPcC,Battle Party Set (Water),zh
+CSMPpC,Battle Party Set Restock Pack (Darkness),zh
+CSMPoC,Battle Party Set Restock Pack (Fighting),zh
+CSMPkC,Battle Party Set Restock Pack (Fire),zh
+CSMPjC,Battle Party Set Restock Pack (Grass),zh
+CSMPmC,Battle Party Set Restock Pack (Lightning),zh
+CSMPqC,Battle Party Set Restock Pack (Metal),zh
+CSMPnC,Battle Party Set Restock Pack (Psychic),zh
+CSMPlC,Battle Party Set Restock Pack (Water),zh
+CSMPiC,Battle Party Set Reward Pack,zh
+CSVE1C1,Battle Party: Shared Dream Part 1,zh
+CSVE1pC,Battle Party: Shared Dream Part 1 Reward Pack,zh
+CSVE1C2,Battle Party: Shared Dream Part 2,zh
+CSVE1pC2,Battle Party: Shared Dream Part 2 Reward Pack,zh
+CSVE2C1,Battle Party: Shining Dream Part 1,zh
+CSVE2pC,Battle Party: Shining Dream Part 1 Reward Pack,zh
+CSVE2C2,Battle Party: Shining Dream Part 2,zh
+CSVE2pC2,Battle Party: Shining Dream Part 2 Reward Pack,zh
+CSV10.5C,Black Thunder Torrent,zh
+CSV7C,Blade Awakening,zh
+CSV4C,Bonus Round,zh
+CS2.5C,Brilliant Counterattack,zh
+CSV10C,Chasing Glory Together,zh
+151C,Collection 151 (Event Pack),zh
+151PROMOf2,Collection 151 Aquatic Ecosystem Figurine Set,zh
+151PROMOf,Collection 151 First Partner Figurine Set,zh
+151C4,Collection 151: Gather,zh
+151C2,Collection 151: Hope,zh
+151C1,Collection 151: Journey,zh
+151C3,Collection 151: Scare,zh
+CSEC1,Connected Quartet Gift Box (Greninja V-UNION),zh
+CSEC,Connected Quartet Gift Box (Mewtwo V-UNION),zh
+CSEC4,Connected Quartet Gift Box (Morpeko V-UNION),zh
+CSEC2,Connected Quartet Gift Box (Zacian V-UNION),zh
+CSVH4C,Decidueye & Melmetal & Koraidon & Miraidon Happy Set,zh
+CSVH4eC,Decidueye & Melmetal & Koraidon & Miraidon Happy Set Happy Pack,zh
+CSVH4aC,Decidueye & Melmetal & Koraidon & Miraidon Happy Set Restock Pack,zh
+CSVH4pC,Decidueye & Melmetal & Koraidon & Miraidon Happy Set Reward Pack,zh
+CSFC10,Dragon Resurgence Advanced Gift Box,zh
+CSFC1,Dragon Resurgence Pokémon Art Sleeve Gift Box Vol. 1,zh
+CSFC2,Dragon Resurgence Pokémon Art Sleeve Gift Box Vol. 2,zh
+CSFC3,Dragon Resurgence Pokémon Art Sleeve Gift Box Vol. 3,zh
+CSFC4,Dragon Resurgence Pokémon Art Sleeve Gift Box Vol. 4,zh
+CSFC5,Dragon Resurgence Pokémon Art Sleeve Gift Box Vol. 5,zh
+CSFC6,Dragon Resurgence Pokémon Art Sleeve Gift Box Vol. 6,zh
+CSFC7,Dragon Resurgence Pokémon Art Sleeve Gift Box Vol. 7,zh
+CSFC8,Dragon Resurgence Pokémon Art Sleeve Gift Box Vol. 8,zh
+CSFC9,Dragon Resurgence Pokémon Art Sleeve Gift Box Vol. 9,zh
+CSVH5C,Dragonite & Mewtwo & Camerupt & Sinistcha Happy Set,zh
+CSVH5eC,Dragonite & Mewtwo & Camerupt & Sinistcha Happy Set Happy Pack,zh
+CSVH5aC,Dragonite & Mewtwo & Camerupt & Sinistcha Happy Set Restock Pack,zh
+CSVH5pC,Dragonite & Mewtwo & Camerupt & Sinistcha Happy Set Reward Pack,zh
+CS1bC,Dynamax Clash (Flame),zh
+CS1aC,Dynamax Clash (Lightning),zh
+CSAC,Dynamax Clash Deck Building Gift Box,zh
+CS1DC,Dynamax Clash V Starter Deck,zh
+CS1.5C,Dynamax Tactics,zh
+151PROMOf3,Eevee & Friends Figurine Set,zh
+CSHC1,Eevee Advanced Gift Box (Flareon),zh
+CSHC,Eevee Advanced Gift Box (Jolteon),zh
+CSHC2,Eevee Advanced Gift Box (Vaporeon),zh
+CSMYC,Eevee-GX Gift Box Sets,zh
+CS2DaC,Family Pokémon Trading Card Game,zh
+CSV3C,Fearless Terastal,zh
+CS4.5C,Flame Dance of the End,zh
+CSOC,Fusion Strike Advanced Deck Building Gift Box,zh
+CS5bC,Gallant Galaxy (Brave),zh
+CS5aC,Gallant Galaxy (Charm),zh
+CSNC,Gallant Galaxy Deck Building Gift Box,zh
+CS5DC,Gallant Galaxy V Starter Deck,zh
+CBB1C,Gem Pack Vol. 1,zh
+CBB2C,Gem Pack Vol. 2,zh
+CBB3C,Gem Pack Vol. 3,zh
+CBB4C,Gem Pack Vol. 4,zh
+CBB5C,Gem Pack Vol. 5,zh
+CBB6C,Gem Pack Vol. 6,zh
+CBB7C,Gem Pack Vol. 7,zh
+CSXC,Giratina VSTAR Advanced Deck Building Gift Box,zh
+CSM2.1C,Golden Energy,zh
+CSVL1C,Journey Theme Pack,zh
+CSVNC,Kitakami Theme Pack,zh
+CSMLC,Lillie's Support Exclusive Gift Box,zh
+CSVH2C,Lucario & Greninja & Zamazenta & Mabosstiff Happy Set,zh
+CSVH2aC,Lucario & Greninja & Zamazenta & Mabosstiff Happy Set Restock Pack,zh
+CSVH2pC,Lucario & Greninja & Zamazenta & Mabosstiff Happy Set Reward Pack,zh
+CS6bC,Marine Shadow (Pursuit),zh
+CS6aC,Marine Shadow (Roar),zh
+CSVM1aC,Master Strategy Deck Building Set: Charizard ex,zh
+CSVM2bC,Master Strategy Deck Building Set: Dragapult ex,zh
+CSVM1bC,Master Strategy Deck Building Set: Gardevoir ex,zh
+CSVM2cC,Master Strategy Deck Building Set: Gholdengo ex,zh
+CSVM1cC,Master Strategy Deck Building Set: Miraidon ex,zh
+CSVM2aC,Master Strategy Deck Building Set: Raging Bolt ex,zh
+CM1C,Mega Sky Streak,zh
+CS2.1C,Meowth's Slick Trick,zh
+CSV2C,Miracle Journey,zh
+MISSION01,Mission Reward Pack Vol. 1,zh
+MISSION10,Mission Reward Pack Vol. 10,zh
+MISSION11,Mission Reward Pack Vol. 11,zh
+MISSION02,Mission Reward Pack Vol. 2,zh
+MISSION03,Mission Reward Pack Vol. 3,zh
+MISSION04,Mission Reward Pack Vol. 4,zh
+MISSION05,Mission Reward Pack Vol. 5,zh
+MISSION06,Mission Reward Pack Vol. 6,zh
+MISSION07,Mission Reward Pack Vol. 7,zh
+MISSION8,Mission Reward Pack Vol. 8,zh
+MISSION9,Mission Reward Pack Vol. 9,zh
+CS5.5C,Overshadowed Radiance,zh
+promosvPaldea,Paldea Trainer Group Photo Pendant Set & Battle Gift Box,zh
+CSZC,Peripheral Collection Gift Box: Variety Treasure Box,zh
+CSVH1C,Pikachu & Clefairy & Turtwig & Gimmighoul Happy Set,zh
+CSVH1aC,Pikachu & Clefairy & Turtwig & Gimmighoul Happy Set Restock Pack,zh
+CSVH1pC,Pikachu & Clefairy & Turtwig & Gimmighoul Happy Set Reward Pack,zh
+CS0LC,Pikachu and Eevee Together: Quicksand Card Display Pendant Gift Box,zh
+CSDC,Pikachu Legendary Celebration Gift Box,zh
+CSYC,Pokémon Art Illustration Festival: Gather Gift Box,zh
+CSJC,Pokémon Art Illustration Festival: Scene Gift Box,zh
+CSGC,Pokémon Card Display Set Gift Box,zh
+CSMC,Pokémon Card Display Set Gift Box Vol. 2,zh
+CSUC,Pokémon Card Display Set Gift Box Vol. 3,zh
+CSVSC,Pokémon Card Game Battle Academy,zh
+CS4aC,Polychromatic Gathering (Friend),zh
+CS4bC,Polychromatic Gathering (Origin),zh
+CS3aC,Primordial Arts (Flourish),zh
+CS3bC,Primordial Arts (Surge),zh
+CSBC,Primordial Arts Deck Building Gift Box (Flourish),zh
+CSCC,Primordial Arts Deck Building Gift Box (Surge),zh
+CS3DC,Primordial Arts V Starter Deck,zh
+CS4.1C,Radiant Energy,zh
+CS4.1C-1,Radiant Energy (Variant 1),zh
+CS4.1C-2,Radiant Energy (Variant 2),zh
+CS4.1C-3,Radiant Energy (Variant 3),zh
+CS4.1C2,Radiant Energy Collection Card Album Gift Box,zh
+CS5.1C,Radiant Energy Vol. 2,zh
+CS6.1C,Radiant Energy Vol. 3,zh
+CS3.5C,Scorching Skies,zh
+CSMJC,Shining Pokémon Poké Ball Gift Box,zh
+CSM2aC,Shining Synergy (Bath),zh
+CSM2bC,Shining Synergy (Champion),zh
+CSM2cC,Shining Synergy (Summon),zh
+CSM2DC,Shining Synergy GX Starter Deck,zh
+CSV8C,Sparkling Fable,zh
+CSV9C,Stellar Crystal,zh
+CSM1cC,Storming Emergence (Aqua),zh
+CSM1bC,Storming Emergence (Cerulean),zh
+CSM1aC,Storming Emergence (Crimson),zh
+CSM1DC,Storming Emergence GX Starter Deck,zh
+CSM2.5C,Striking Competition,zh
+CSV9.5C,Terastal Gathering,zh
+CSIC,Trainer Collection Gift Box,zh
+CSVH6C,Trainers' Pokémon Happy Set,zh
+CSVH6eC,Trainers' Pokémon Happy Set Happy Pack,zh
+CSVH6aC,Trainers' Pokémon Happy Set Restock Pack,zh
+CSVH6pC,Trainers' Pokémon Happy Set Reward Pack,zh
+CSVL2C,Travel Theme Pack,zh
+CS6.5C,Victory Lodestar,zh
+CS2aC,Vivid Portrayals (Dawn),zh
+CS2bC,Vivid Portrayals (Indigo),zh
+CSV10.6C,White Flame Surge,zh
+ac1d_tc_ja,All Stars Collection GX Starter Deck (Traditional Chinese),zh-hant
+ac1a_tc_ja,All Stars Collection Set A (Traditional Chinese),zh-hant
+ac1b_tc_ja,All Stars Collection Set B (Traditional Chinese),zh-hant
+svom_tc_ja,Challenge Deck Marnie's Morpeko & Grimmsnarl ex (Traditional Chinese),zh-hant
+mbd_tc_ja,Challenge Deck Mega Diancie ex (Traditional Chinese),zh-hant
+mbg_tc_ja,Challenge Deck Mega Gengar ex (Traditional Chinese),zh-hant
+svod_tc_ja,Challenge Deck Steven's Beldum & Metagross ex (Traditional Chinese),zh-hant
+svk_tc_ja,Deck Build Box Paradise Dragona (Traditional Chinese),zh-hant
+as5d_tc_ja,Double Burst GX Starter Deck (Traditional Chinese),zh-hant
+as5a_tc_ja,Double Burst Set A (Traditional Chinese),zh-hant
+as5b_tc_ja,Double Burst Set B (Traditional Chinese),zh-hant
+ac2d_tc_ja,Dreams Come True Collection GX Starter Deck (Traditional Chinese),zh-hant
+ac2a_tc_ja,Dreams Come True Collection Set A (Traditional Chinese),zh-hant
+ac2b_tc_ja,Dreams Come True Collection Set B (Traditional Chinese),zh-hant
+svql_tc_ja,ex Beginner Deck Charizard (Traditional Chinese),zh-hant
+svqp_tc_ja,ex Beginner Deck Pikachu (Traditional Chinese),zh-hant
+svp1_tc_ja,ex Special Set (Traditional Chinese),zh-hant
+svps_tc_ja,ex Special Set Stellar Tera Ceruledge ex (Traditional Chinese),zh-hant
+svpn_tc_ja,ex Special Set Stellar Tera Sylveon ex (Traditional Chinese),zh-hant
+sc2a_tc_ja,Infinite Power Set A (Traditional Chinese),zh-hant
+sc2b_tc_ja,Infinite Power Set B (Traditional Chinese),zh-hant
+sc2d_tc_ja,Infinite Power V Starter Deck (Traditional Chinese),zh-hant
+as6d_tc_ja,Legendary Clash GX Starter Deck (Traditional Chinese),zh-hant
+as6a_tc_ja,Legendary Clash Set A (Traditional Chinese),zh-hant
+as6b_tc_ja,Legendary Clash Set B (Traditional Chinese),zh-hant
+mp_tc_ja,M-P Traditional Chinese Promos,zh-hant
+mj_tc_ja,New Trainer Journey (Traditional Chinese),zh-hant
+svb_tc_ja,Premium Trainer Box ex (Traditional Chinese),zh-hant
+swshp_tc_ja,S-P Traditional Chinese Promos,zh-hant
+smp_tc_ja,SM-P Traditional Chinese Promos,zh-hant
+svhk_tc_ja,Starter Set Ancient Koraidon ex (Traditional Chinese),zh-hant
+svhm_tc_ja,Starter Set Future Miraidon ex (Traditional Chinese),zh-hant
+svp_tc_ja,SV-P Traditional Chinese Promos,zh-hant
+sc1a_tc_ja,Sword & Shield Set A (Traditional Chinese),zh-hant
+sc1b_tc_ja,Sword & Shield Set B (Traditional Chinese),zh-hant
+sc1d_tc_ja,Sword & Shield V Starter Deck (Traditional Chinese),zh-hant
+svts_tc_ja,Tactics Deck Gardevoir ex (Traditional Chinese),zh-hant
+mtl_tc_ja,Tactics Deck Mega Charizard X ex (Traditional Chinese),zh-hant
+mtk_tc_ja,Tactics Deck Mega Dragonite ex (Traditional Chinese),zh-hant
+mts_tc_ja,Tactics Deck Mega Gardevoir ex (Traditional Chinese),zh-hant
+mth_tc_ja,Tactics Deck Mega Sharpedo ex (Traditional Chinese),zh-hant
+svtm_tc_ja,Tactics Deck Meowscarada ex (Traditional Chinese),zh-hant
+svtr_tc_ja,Tactics Deck Miraidon ex (Traditional Chinese),zh-hant
+svth_tc_ja,Tactics Deck Scizor ex (Traditional Chinese),zh-hant
+svtl_tc_ja,Tactics Deck Tera Charizard ex (Traditional Chinese),zh-hant
+svtg_tc_ja,Tactics Deck Tera Garchomp ex (Traditional Chinese),zh-hant
+svi_greninja_tc_ja,Trainers Camp - Greninja ex Deck (Traditional Chinese),zh-hant
+svi_lucario_tc_ja,Trainers Camp - Lucario ex Deck (Traditional Chinese),zh-hant
+svi_pikachu_tc_ja,Trainers Camp - Pikachu ex Deck (Traditional Chinese),zh-hant
+svi_sprigatito_tc_ja,Trainers Camp - Sprigatito ex Deck (Traditional Chinese),zh-hant
+sdl_tc_ja,V Beginner Deck Charizard (Traditional Chinese),zh-hant
+sdm_tc_ja,V Beginner Deck Mewtwo (Traditional Chinese),zh-hant
+sdp_tc_ja,V Beginner Deck Pikachu (Traditional Chinese),zh-hant
+scb_tc_ja,V Starter Deck Challenge (Traditional Chinese),zh-hant
+scc_tc_ja,V Starter Deck Evolution (Traditional Chinese),zh-hant
+scd_tc_ja,V Starter Deck Mighty (Traditional Chinese),zh-hant
+sca_tc_ja,V Starter Deck Partner (Traditional Chinese),zh-hant
+sk_tc_ja,VSTAR Premium Trainer Box (Traditional Chinese),zh-hant
+sp6_tc_ja,VSTAR Special Set (Traditional Chinese),zh-hant

@@ -9,14 +9,14 @@
 | Chinese (simplified) | `<code>-<number zero-padded>-ZH` | `CS3aC-024-ZH`, `CBB7C-03-07-ZH` | Seen; padding kept |
 | Traditional Chinese | `<set>_tc_ja-<number>-JA` and `lang=zh-hant` | `ac1b_tc_ja-007-JA` | Seen |
 
-Non-English-catalog ids are **not** derivable from `catalog_lists` - look them up with `search_cards lang=<ja|ko|zh|zh-hant>`.
+Non-English ids are derivable too: JA `<jaSetId>-<n>-JA`, KO `<jaSetId>-<n>-KO` (Korean reuses JA set ids), ZH-Hant `<xx_tc_ja>-<nnn>-ZHT`, ZH `<ZHSET>-<number as printed>-ZH` (Gem Pack `CBB7C-03-01-ZH`). The server rewrites the suffix from `languageCode`, so a wrong suffix is harmless but the base id is not (fake ids create ghost holdings). Masterset/lookup `cardId`s have no suffix. TH/ID are not writable. Caveat: old JA sets can have ids whose number differs from the printed one (`base3_ja-10` = no. 54): verify via lookup.
 Western translations of an English card keep the same id; only `languageCode` changes. Check `card_lookup detail` -> `availableLanguages`
 (or just try: an unavailable language returns `{"code":"language_unavailable","availableLanguages":[...]}`).
 
 ### TCGCollector expansion name -> CollectHolo set name
 TCGCollector and CollectHolo name sets differently. Alias table used by `prepare_import.py`:
 
-| TCGCollector | CollectHolo (`data/sets-en.csv`) |
+| TCGCollector | CollectHolo (`data/sets.csv`) |
 |---|---|
 | Scarlet & Violet 151 | 151 |
 | EX <name> (EX Sandstorm, EX Holon Phantoms...) | strip `EX ` |

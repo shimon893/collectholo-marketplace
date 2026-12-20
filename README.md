@@ -33,7 +33,7 @@ plugins/CollectHoloImports/
     references/id-and-variant-mapping.md   TCGCollector -> CollectHolo ids, variants, conditions, grades
     references/analysis-playbook.md        "how to ask" for collection analysis
     scripts/prepare_import.py              offline CSV -> order batches + id-validation chunks (0 MCP calls)
-    data/sets-en.csv                       English Pokemon set id <-> name (from catalog_lists)
+    data/sets.csv                          Pokemon set id <-> name <-> lang (en, ja, zh, zh-hant; from catalog_lists)
 docs/test-log.md                           what was tested in the sandbox portfolio and the results
 ```
 
@@ -76,7 +76,7 @@ Full table, token costs and planning formulas: [`references/limits.md`](plugins/
 ### What this means
 - **Best bulk-add path** = `manage_order` (create 100 lines) -> `list_orders` (get line ids) -> `manage_order confirm` (100 lines): **3 calls per 100 cards** versus 100 calls with `manage_holding`.
   A full 6,900-unit TCGCollector export = ~220 calls; single adds would exceed the 500/hour cap after 500 cards.
-- **Best bulk-recognition path** = derive the id offline (`<setId>-<number>`) from one `catalog_lists` call (or the bundled `sets-en.csv`), validate up to 200 ids per call with a masterset preview, search only what cannot be derived.
+- **Best bulk-recognition path** = derive the id offline (`<setId>-<number>`) from one `catalog_lists` call (or the bundled `sets.csv`), validate up to 200 ids per call with a masterset preview, search only what cannot be derived.
 - **Best "wishlist" path** for many cards = DIY Masterset `add_cards` (200/call), not `add_to_wishlist` (1/call).
 - **Per-portfolio totals are free**: `list_holdings collectionId=... limit=1` returns count, quantity and value in its header.
 
@@ -95,7 +95,8 @@ Full table, token costs and planning formulas: [`references/limits.md`](plugins/
 - `scripts/prepare_import.py` needs only Python 3.8+ (standard library, any OS); it never contacts CollectHolo.
   `python prepare_import.py --csv collection.csv --name-regex Psyduck --out out --batch-size 50`
   (`--use-price-as-cost` imports the CSV price as unit cost - it is a market price, off by default).
-- Refresh `data/sets-en.csv` when new sets appear: `catalog_lists kind=sets includeChinese=false includeJapanese=false`.
+- Refresh `data/sets.csv` when new sets appear: `catalog_lists kind=sets` (JA + ZH included; the output is large and is saved to a file - parse it with a script).
+- **Languages:** EN/DE/FR/IT/ES/PT share the English ids. JA/KO/ZH/ZH-Hant are derived too (`<jaSetId>-<n>-JA`, Korean = JA set id + `-KO`, ZH-Hant = `<..._tc_ja>-<n>-ZHT`, ZH = `<ZHSET>-<n>-ZH`; the server rewrites the suffix from `languageCode`). **Thai and Indonesian cannot be written** through the MCP ("This game is not available through this interface right now"). Old Japanese sets can use ids that do not equal the printed number, so pass saved `diy_masterset_lookup kind=cards` results via `--variants` to check them.
 - `.gitignore` excludes `sample_data/`, `out/` and all CSVs except the bundled set list, so personal collection exports are never committed.
 
 ## Publishing changes

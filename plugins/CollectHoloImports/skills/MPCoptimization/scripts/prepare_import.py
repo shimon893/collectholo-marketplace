@@ -2,8 +2,9 @@
 """Turn a TCGCollector collection CSV into CollectHolo-ready order batches
 WITHOUT spending any MCP calls. Python 3.8+, standard library only.
 
-- Derives externalProductId as <setId>-<number> from data/sets-en.csv
-  (English-catalog cards: International region, Western languages).
+- Derives externalProductId as <setId>-<number>[-JA|-KO|-ZHT|-ZH] from data/sets.csv
+  (English, Japanese, Korean, Traditional/Simplified Chinese). Thai/Indonesian are
+  reported as not writable via the MCP.
 - Maps TCGCollector variant / condition / language names to CollectHolo codes.
 - Merges duplicate rows, splits graded slabs from raw cards.
 - Writes batches/batch-NNN.json (a ready `lines` array for manage_order create;
@@ -28,7 +29,7 @@ import sys
 from collections import Counter, OrderedDict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_SETS = os.path.join(HERE, "..", "data", "sets-en.csv")
+DEFAULT_SETS = os.path.join(HERE, "..", "data", "sets.csv")
 
 EM_DASH = "—"
 
@@ -48,6 +49,7 @@ ALIAS = {
     "diamond & pearl promos": "DP Black Star Promos",
     "heartgold & soulsilver promos": "HGSS Black Star Promos",
     "nintendo promos": "Nintendo Black Star Promos",
+    "chasing glory": "Chasing Glory Together",   # China
 }
 
 # sets whose "Normal" print is called `unlimited` (they also have `firstEdition`)
@@ -59,6 +61,18 @@ LANG = {"English": "en", "German": "de", "French": "fr", "Italian": "it",
         "Japanese": "ja", "Korean": "ko", "Chinese (S)": "zh",
         "Chinese (T)": "zh-hant", "Thai": "th", "Indonesian": "id"}
 WESTERN = {"en", "de", "fr", "it", "es", "pt"}  # share the English catalog id
+
+# language -> (set-list language to search, id suffix, masterset catalog, keep printed zero padding)
+# The server rewrites the id suffix from language_code, so the suffix is for validation only.
+# th / id are separate catalogs that the MCP refuses to write ("game not available through this interface").
+CATALOG = {
+    **{l: ("en", "", "pokemon", False) for l in WESTERN},
+    "ja": ("ja", "-JA", "pokemon_ja", False),
+    "ko": ("ja", "-KO", "pokemon_ja", False),       # Korean prints reuse the Japanese set ids
+    "zh-hant": ("zh-hant", "-ZHT", "pokemon_ja", True),
+    "zh": ("zh", "-ZH", "pokemon_zh", True),
+}
+UNSUPPORTED = {"th", "id", "nl", "pl"}
 
 COND = {"Near Mint": "Near Mint", "Lightly Played": "Light Played",
         "Moderately Played": "Played", "Heavily Played": "Poor", "Damaged": "Poor"}
@@ -87,10 +101,12 @@ RE_PRIZE_HOLO = re.compile(r"^Play!.*Cosmos Holo$")
 RE_PRIZE_PLAIN = re.compile(r"^Play!.*Non-holo$")
 
 
-def map_variant(v, set_id):
-    """Return CollectHolo variantKindCode or None when unknown."""
+def map_variant(v, set_id, has_first_ed=False):
+    """Return CollectHolo variantKindCode or None when unknown.
+    `Normal` is `unlimited` in sets that also have 1st Edition prints (evidence: a '1st Edition'
+    row for the same expansion anywhere in the CSV, or the hardcoded Base-Neo list)."""
     if v == "Normal":
-        return "unlimited" if set_id in UNLIMITED_SETS else "normal"
+        return "unlimited" if (has_first_ed or set_id in UNLIMITED_SETS) else "normal"
     if v in VARIANT_EXACT:
         return VARIANT_EXACT[v]
     if RE_POKEBALL.match(v):
@@ -106,11 +122,32 @@ def map_variant(v, set_id):
 
 
 def load_sets(path):
+    """name(lower) -> list of (id, lang). Names are unique in the live list, but stay defensive."""
     sets = {}
     with open(path, newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
-            sets[row["name"].lower()] = row["id"]
+            sets.setdefault(row["name"].lower(), []).append((row["id"], row["lang"]))
     return sets
+
+
+def find_set(sets, name, set_lang):
+    """Resolve a TCGCollector expansion name to a CollectHolo set id for one catalog language.
+    Returns (id, None) or (None, reason)."""
+    key = name.strip().lower()
+    candidates = [ALIAS.get(key, key).lower()]
+    if candidates[0].startswith("ex "):
+        candidates.append(candidates[0][3:])
+    if set_lang == "zh-hant":
+        candidates.append(candidates[0] + " (traditional chinese)")
+    for c in candidates:
+        hits = [i for i, l in sets.get(c, []) if l == set_lang]
+        if len(hits) == 1:
+            return hits[0], None
+        if len(hits) > 1:
+            return None, "ambiguous-set"
+        if sets.get(c):
+            return None, "needs-search (set exists only in another language catalog)"
+    return None, "needs-search (set name not in sets.csv)"
 
 
 def chunks(seq, n):
@@ -122,10 +159,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--csv", required=True, help="TCGCollector collection export")
     ap.add_argument("--name-regex", default=".", help="only cards whose name matches (default: all)")
-    ap.add_argument("--region", default="International", help="TCG region column, or All")
+    ap.add_argument("--region", default="All", help="TCG region column (International, Japan, ...) or All")
     ap.add_argument("--sets-csv", default=DEFAULT_SETS)
     ap.add_argument("--out", default="out")
     ap.add_argument("--batch-size", type=int, default=50, help="order lines per batch (max 100)")
+    ap.add_argument("--variants", nargs="*", default=[],
+                    help="saved diy_masterset_lookup kind=cards results (JSON files with {catalog, cards:[...]}); "
+                         "used to auto-correct normal<->unlimited and to flag variants/languages the catalog lacks")
     ap.add_argument("--use-price-as-cost", action="store_true",
                     help="import the CSV Price column as unitPrice (it is a MARKET price, not what you paid)")
     a = ap.parse_args()
@@ -142,10 +182,15 @@ def main():
                 os.remove(os.path.join(a.out, sub, fn))
 
     with open(a.csv, newline="", encoding="utf-8-sig") as f:
-        rows = [r for r in csv.DictReader(f)
-                if name_re.search(r["Card name"])
-                and (a.region == "All" or r["TCG region"] == a.region)]
+        all_rows = list(csv.DictReader(f))
+    # expansions that have 1st Edition prints (looked at over the WHOLE file, not just the filter)
+    first_ed = {(r["Expansion"].lower(), r["Card language"]) for r in all_rows
+                if "1st Edition" in r["Card variant"]}
+    rows = [r for r in all_rows
+            if name_re.search(r["Card name"])
+            and (a.region == "All" or r["TCG region"] == a.region)]
 
+    catalogs = {}           # externalProductId -> (masterset catalog, masterset cardId)
     lines = OrderedDict()   # merge key -> line dict
     graded = OrderedDict()
     unmapped = []
@@ -160,26 +205,28 @@ def main():
         lang = LANG.get(r["Card language"])
         if not lang:
             miss(r, "unknown-language"); continue
-        if lang not in WESTERN or r["TCG region"] != "International":
-            miss(r, "needs-search (non-English catalog id)"); continue
+        if lang in UNSUPPORTED:
+            miss(r, "not-writable-via-mcp (%s)" % lang); continue
+        set_lang, suffix, catalog, keep_pad = CATALOG[lang]
 
-        key = r["Expansion"].strip().lower()
-        if key in ALIAS:
-            key = ALIAS[key].lower()
-        elif key not in sets and key.startswith("ex "):
-            key = key[3:]
-        if key not in sets:
-            miss(r, "set-not-in-sets-en.csv"); continue
-        set_id = sets[key]
+        set_id, why = find_set(sets, r["Expansion"], set_lang)
+        if not set_id:
+            miss(r, why); continue
 
         num = r["Card number"].split("/")[0].strip()
         if not num:
             miss(r, "no-card-number"); continue
-        if num.isdigit():
+        if num.isdigit() and not keep_pad:
             num = str(int(num))
-        card_id = "%s-%s" % (set_id, num)
+        gem = re.fullmatch(r"(\d\d)(\d\d)", num)
+        if gem and lang == "zh" and set_id.startswith("CBB"):   # Gem Pack: "0301/07" -> "03-01"
+            num = "%s-%s" % gem.groups()
+        base_id = "%s-%s" % (set_id, num)          # = masterset cardId
+        card_id = base_id + suffix                  # = externalProductId (server re-derives the suffix from language)
+        catalogs[card_id] = (catalog, base_id)
 
-        variant = map_variant(r["Card variant"], set_id)
+        has_first = (r["Expansion"].lower(), r["Card language"]) in first_ed
+        variant = map_variant(r["Card variant"], set_id, has_first)
         if not variant:
             miss(r, "variant-unmapped: " + r["Card variant"]); continue
 
@@ -219,7 +266,56 @@ def main():
             line["unitPrice"] = price
         lines[mk] = line
 
-    all_lines = list(lines.values())
+    # ---- optional: check every line against saved catalog lookups ----
+    known = {}   # (catalog, cardId) -> {"variants": {variant: {languages}}}
+    for path in a.variants:
+        with open(path, encoding="utf-8-sig") as f:
+            doc = json.load(f)
+        for c in doc.get("cards", []):
+            known[(doc["catalog"], c["cardId"])] = {v: set(l) for v, l in c.get("variantLanguages", {}).items()}
+    fixed = checked = 0
+    corrections = []
+    if known:
+        keep = OrderedDict()
+        for mk, line in lines.items():
+            cat, base = catalogs[line["externalProductId"]]
+            vl = known.get((cat, base))
+            if vl is None:
+                keep[mk] = line; continue          # not covered by the supplied lookups: left as is
+            checked += 1
+            v = line["variantKindCode"]
+            if v not in vl:
+                alt = {"normal": "unlimited", "unlimited": "normal"}.get(v)
+                if v == "holofoil" and set(vl) == {"normal"}:
+                    alt = "normal"          # the card's only print: the CSV's "Normal Holo" is that print
+                if alt in vl:
+                    corrections.append({"externalProductId": line["externalProductId"], "from": v, "to": alt})
+                    line["variantKindCode"] = v = alt; fixed += 1
+                else:
+                    miss({"Card name": line["externalProductId"], "Card number": "", "Expansion": "",
+                          "Card variant": v, "Card language": line["languageCode"],
+                          "Card condition": line.get("condition", ""), "Quantity": line["quantityOrdered"]},
+                         "variant-not-in-catalog (has: %s)" % ",".join(sorted(vl)))
+                    continue
+            if line["languageCode"] not in vl[v]:
+                miss({"Card name": line["externalProductId"], "Card number": "", "Expansion": "",
+                      "Card variant": v, "Card language": line["languageCode"],
+                      "Card condition": line.get("condition", ""), "Quantity": line["quantityOrdered"]},
+                     "language-not-available (has: %s)" % ",".join(sorted(vl[v])))
+                continue
+            keep[mk] = line
+        lines = keep
+
+    # corrections can make two lines identical: merge them
+    merged = OrderedDict()
+    for line in lines.values():
+        k = (line["externalProductId"], line["languageCode"], line["variantKindCode"],
+             line.get("condition"), line.get("unitPrice"))
+        if k in merged:
+            merged[k]["quantityOrdered"] += line["quantityOrdered"]
+        else:
+            merged[k] = line
+    all_lines = list(merged.values())
     n_batches = 0
     for n_batches, chunk in enumerate(chunks(all_lines, a.batch_size), 1):
         with open(os.path.join(a.out, "batches", "batch-%03d.json" % n_batches), "w", encoding="utf-8") as f:
@@ -230,14 +326,24 @@ def main():
     with open(os.path.join(a.out, "distinct-ids.txt"), "w", encoding="utf-8") as f:
         f.write("\n".join(ids))
     n_val = 0
-    for n_val, chunk in enumerate(chunks(ids, 200), 1):
-        targets = [{"catalog": "pokemon", "cardId": i} for i in chunk]
-        with open(os.path.join(a.out, "validate", "validate-%03d.json" % n_val), "w", encoding="utf-8") as f:
-            json.dump({"version": 2, "progressMode": "any_language", "rules": None,
-                       "manualTargets": targets, "exclusions": [], "alternativeGroups": []},
-                      f, separators=(",", ":"))
+    by_catalog = OrderedDict()
+    for i in ids:
+        cat, base = catalogs[i]
+        by_catalog.setdefault(cat, []).append(base)
+    for cat, bases in by_catalog.items():
+        for chunk in chunks(sorted(set(bases)), 200):
+            n_val += 1
+            targets = [{"catalog": cat, "cardId": b} for b in chunk]
+            with open(os.path.join(a.out, "validate", "validate-%03d-%s.json" % (n_val, cat)), "w", encoding="utf-8") as f:
+                json.dump({"version": 2, "progressMode": "any_language", "rules": None,
+                           "manualTargets": targets, "exclusions": [], "alternativeGroups": []},
+                          f, separators=(",", ":"))
     with open(os.path.join(a.out, "graded.json"), "w", encoding="utf-8") as f:
         json.dump(list(graded.values()), f, indent=2)
+    if corrections:
+        with open(os.path.join(a.out, "corrections.csv"), "w", newline="", encoding="utf-8-sig") as f:
+            w = csv.DictWriter(f, fieldnames=["externalProductId", "from", "to"])
+            w.writeheader(); w.writerows(corrections)
     if unmapped:
         with open(os.path.join(a.out, "unmapped.csv"), "w", newline="", encoding="utf-8-sig") as f:
             w = csv.DictWriter(f, fieldnames=list(unmapped[0].keys()))
@@ -248,6 +354,7 @@ def main():
         units=sum(l["quantityOrdered"] for l in all_lines),
         distinctCardIds=len(ids), batches=n_batches, batchSize=a.batch_size,
         validationChunks=n_val, gradedSlabLines=len(graded), unmappedRows=len(unmapped),
+        linesCheckedAgainstCatalog=checked, variantsAutoCorrected=fixed,
         # create + list_orders + confirm per batch, one preview per 200 ids, one for graded/sets
         estimatedMcpCalls=3 * n_batches + n_val + 1)
     with open(os.path.join(a.out, "summary.json"), "w", encoding="utf-8") as f:

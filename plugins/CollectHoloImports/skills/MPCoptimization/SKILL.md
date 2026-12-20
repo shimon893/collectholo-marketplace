@@ -48,10 +48,10 @@ Target: **100 cards (order lines) per 3 calls**. 6,900 units from a full TCGColl
 
 **Step 1 - Offline prep (0 calls).** Run
 `python scripts/prepare_import.py --csv <file> [--name-regex Psyduck] --out out --batch-size 50`.
-It derives `externalProductId = <setId>-<number>` from `data/sets-en.csv`, maps variant/condition/language, merges duplicates, splits graded slabs, and writes `batches/batch-NNN.json` (ready `lines` for `manage_order create`), `validate/validate-NNN.json` (<=200 ids each, ready as the `definition` of a masterset preview), `distinct-ids.txt`, `graded.json`, `unmapped.csv`, `summary.json`. No Python? Do the same mapping yourself using `references/id-and-variant-mapping.md`.
+It derives `externalProductId = <setId>-<number>` from `data/sets.csv` (EN/JA/KO/ZH/ZH-Hant), maps variant/condition/language, merges duplicates, splits graded slabs, and writes `batches/batch-NNN.json` (ready `lines` for `manage_order create`), `validate/validate-NNN.json` (<=200 ids each, ready as the `definition` of a masterset preview), `distinct-ids.txt`, `graded.json`, `unmapped.csv`, `summary.json`. No Python? Do the same mapping yourself using `references/id-and-variant-mapping.md`.
 Show the user `summary.json` and the unmapped reasons before spending any call.
 
-**Step 2 - Refresh sets only if stale (1 call).** `catalog_lists kind=sets includeChinese=false includeJapanese=false`; compare with `data/sets-en.csv`. Use `game=` for other TCGs.
+**Step 2 - Refresh sets only if stale (1 call).** `catalog_lists kind=sets includeChinese=false includeJapanese=false`; compare with `data/sets.csv`. Use `game=` for other TCGs.
 
 **Step 3 - Validate ids and variants (1 call per 200 cards).** The server **silently accepts fake product ids and invalid variants** (see Gotchas). Validate before writing:
 - **Existence:** `manage_diy_masterset action=preview` with the generated `validate-NNN.json` as `definition` (<=200 `manualTargets`, `progressMode:"any_language"`). Compare `progress.totalCards` with the number submitted. Fewer = some ids are fake; bisect (halve the list) to find them.
@@ -72,14 +72,16 @@ Show the user `summary.json` and the unmapped reasons before spending any call.
 **Cost model.** `calls = 3 x ceil(lines/100) + ceil(distinct_ids/200) + 1`; `tokens ~ 400 x lines`. At 50 lines per batch keep every response under ~15k tokens.
 
 ### Not in the CSV pipeline
-- `needs-search` rows (JA/KO/ZH/TH/ID prints, Region != International): ids are not derivable from set ids alone. Resolve with `search_cards query=<name> lang=<ja|ko|zh|zh-hant> pageSize=250` once per distinct Pokemon (not per row), then match by set name + number in memory.
+- JA/KO/ZH/ZH-Hant rows are derived by the script (catalogs `pokemon_ja` for ja/ko/zh-hant, `pokemon_zh` for zh; validate chunks are written per catalog with suffix-less cardIds). For extra safety run `diy_masterset_lookup kind=cards catalog=pokemon_ja|pokemon_zh query=<NATIVE name, e.g. コダック / 可达鸭> language=<lang>` once per Pokemon, save the JSON and pass it with `--variants`: the script then fixes `normal`<->`unlimited`, maps a lone `normal` print for CSV `Normal Holo`, and moves print/language combinations the catalog lacks to `unmapped.csv` (`corrections.csv` lists what it changed). English names return nothing for pokemon_ja/pokemon_zh.
+- **TH / ID prints cannot be imported** (`manage_*` refuses with "game not available through this interface"); they stay in `unmapped.csv` as `not-writable-via-mcp`. A confirm fails with "Line has no unit price" unless every line has `unitPrice` (use `0` when you do not want cost basis).
+- Remaining `needs-search` rows (set name not in `sets.csv`, e.g. `Scarlet & Violet 151` for ko/zh, `Collect 151` (4 sets), `Shining Synergy (Shower)`): resolve with `search_cards query=<name> lang=<ja|ko|zh|zh-hant> pageSize=250` once per distinct Pokemon (not per row), then match by set name + number in memory.
 - `variant-unmapped` rows: show them to the user; do not guess. Offer the nearest valid variant (see mapping reference) or skip.
 - **Notes** (TCGCollector "card notes" CSV, `Note` column) cannot be batched. Order lines carry no note (only one `notes` per order). A note lives on a purchase: `manage_holding add note=` (1 call, <=500 chars, merges into the existing holding) or `manage_transaction update_purchase notes=` (needs `purchaseId` from `list_transactions`). `manage_holding update` rejects `note`. Import only the notes the user cares about, or put a short summary in the order `notes`.
 - Prices in a TCGCollector export are **market prices, not what the user paid**. Do not import them as cost unless the user says so (`--use-price-as-cost`).
 
 ## 3. Identifying cards without a CSV (photos, e-mail text, names)
 1. One `search_cards query=<Pokemon> pageSize=250` per distinct Pokemon covers all its prints and languages (118 Psyduck prints = 1 call, ~10k tokens). Match locally on set name + number.
-2. For lines that look like orders (`"Prismatic Evolutions ETB x2 59.99 EUR"`): `resolve_order_lines` with <=25 lines, `limit=2`. It is fuzzy: it returned a booster box for "EX Holon Phantoms", Chinese cards for "Scarlet & Violet 151", Sandygast for "EX Sandstorm". **Always check name + set + number of every candidate** and use the English set names from `data/sets-en.csv`.
+2. For lines that look like orders (`"Prismatic Evolutions ETB x2 59.99 EUR"`): `resolve_order_lines` with <=25 lines, `limit=2`. It is fuzzy: it returned a booster box for "EX Holon Phantoms", Chinese cards for "Scarlet & Violet 151", Sandygast for "EX Sandstorm". **Always check name + set + number of every candidate** and use the English set names from `data/sets.csv`.
 3. Never pass a name to a write tool - only an `externalProductId` that came from search/resolve/derivation **and** was validated.
 
 ## 4. Gotchas that cost real time
