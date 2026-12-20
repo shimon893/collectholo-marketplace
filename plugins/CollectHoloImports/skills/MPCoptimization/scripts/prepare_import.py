@@ -132,6 +132,9 @@ ALIAS_LANG = {
     ("zh-hant", "sword & shield promos"): "s-p traditional chinese promos",
     ("zh-hant", "sun & moon promos"): "sm-p traditional chinese promos",
     ("ja", "sun collection"): "collection sun",
+    ("ja", "team rocket"): "rocket gang",
+    ("ja", "miscellaneous promos"): "unnumbered promos",
+    ("ja", "miscellaneous decks"): "id:hcg_ja",
     ("ja", "trainer battle decks"): "brock & misty trainer battle decks",
     ("zh", "primordial arts (overgrow)"): "primordial arts (flourish)",
     # sets whose id is missing from catalog_lists: "id:<setId>" (checked with the masterset preview, which echoes setName)
@@ -217,6 +220,14 @@ def main():
             if name_re.search(r["Card name"])
             and (a.region == "All" or r["TCG region"] == a.region)]
 
+    # saved diy_masterset_lookup results: (catalog, cardId) -> {variant: {languages}}
+    known = {}
+    for path in a.variants:
+        with open(path, encoding="utf-8-sig") as f:
+            doc = json.load(f)
+        for c in doc.get("cards", []):
+            known[(doc["catalog"], c["cardId"])] = {v: set(l) for v, l in c.get("variantLanguages", {}).items()}
+
     catalogs = {}           # externalProductId -> (masterset catalog, masterset cardId)
     lines = OrderedDict()   # merge key -> line dict
     graded = OrderedDict()
@@ -249,7 +260,11 @@ def main():
 
         num = r["Card number"].split("/")[0].strip()
         if not num:
-            miss(r, "no-card-number"); continue
+            # old JA sets print no number: use the single lookup card of that set (needs --variants)
+            own = [cid for (cat, cid) in known if cat == catalog and cid.startswith(set_id + "-")]
+            if len(own) != 1:
+                miss(r, "no-card-number" + (" (lookup has %d cards in %s)" % (len(own), set_id) if known else " (pass --variants)")); continue
+            num = own[0][len(set_id) + 1:]
         if num.isdigit() and not keep_pad_row:
             num = str(int(num))
         gem = re.fullmatch(r"(\d\d)(\d\d)", num)
@@ -301,12 +316,6 @@ def main():
         lines[mk] = line
 
     # ---- optional: check every line against saved catalog lookups ----
-    known = {}   # (catalog, cardId) -> {"variants": {variant: {languages}}}
-    for path in a.variants:
-        with open(path, encoding="utf-8-sig") as f:
-            doc = json.load(f)
-        for c in doc.get("cards", []):
-            known[(doc["catalog"], c["cardId"])] = {v: set(l) for v, l in c.get("variantLanguages", {}).items()}
     fixed = checked = 0
     corrections = []
     if known:

@@ -1,4 +1,4 @@
-﻿# To do, changes and notes
+# To do, changes and notes
 
 Working list for the CollectHoloImports plugin. Newest information first. Everything here was learned
 while testing against the sandbox portfolio **Test** with the Psyduck sample data.
@@ -11,7 +11,8 @@ while testing against the sandbox portfolio **Test** with the Psyduck sample dat
 | `8dce9e0` | Importer ported to Python, PRO features tested (costs, unconfirm, cancel/delete, sealed, graded, wishlist, mastersets), docs updated |
 | `92c94e5` | JA / KO / ZH / ZH-Hant import (`data/sets.csv`, per-catalog validation files, `--variants` catalog check, `corrections.csv`); live import of 61 lines / 76 cards into Test |
 | `25da751` | Per-language set aliases, alias-order fix, this file |
-| next | Verified aliases live (+14 cards), `ALIAS_LANG` `id:` overrides, zh-Hant fallback to JA ids, reverse-holo fix, `build_confirm.py`, notes finding |
+| `297f36d` | Verified aliases live, id overrides, zh-Hant fallback, build_confirm, notes finding |
+| next | Numberless old JA cards resolved from lookups (+10 cards in Test); docs | Verified aliases live (+14 cards), `ALIAS_LANG` `id:` overrides, zh-Hant fallback to JA ids, reverse-holo fix, `build_confirm.py`, notes finding |
 
 ## Open items (priority order)
 
@@ -26,7 +27,7 @@ ormal`; `Reverse Holo` -> the single named reverse variant. Stamps etc. still op
 6. `scripts/build_confirm.py` added.
 
 Still open:
-- **Unmapped Psyduck rows (about 40)**: Collect 151 zh (4 sets 151C1-C4 all have `054`: ask the user which box), SV151 zh (`151C-054`?), Ascended Heroes / Destined Rivals /
+- **Unmapped Psyduck rows (about 30; the old numberless ja cards are now imported)**: Collect 151 zh (4 sets 151C1-C4 all have `054`: ask the user which box), SV151 zh (`151C-054`?), Ascended Heroes / Destined Rivals /
   Astral Radiance / Evolving Skies ko and Unified Minds zh/zh-Hant (no such catalog set: try `search_cards lang=ko`), Detective Pikachu Movie Special Pack ko
   (maybe `smp2_ja-9/10` but variants differ), Golduck deck ko (not available in ko), Team Rocket ja and 6 old ja cards without a number
   (
