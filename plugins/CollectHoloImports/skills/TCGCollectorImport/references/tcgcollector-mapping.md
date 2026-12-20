@@ -6,7 +6,7 @@
 Unknown columns are ignored. The card-notes CSV has `Note` plus the same card-identifying columns.
 
 ## Expansion name -> CollectHolo set
-TCG Collector and CollectHolo name sets differently. The script looks a name up (a) in `ALIAS_LANG` for the target language, (b) exactly in the language's set list (`MPCoptimization/data/sets.csv`), (c) through the English `ALIAS` table:
+TCG Collector and CollectHolo name sets differently. The script looks a name up (a) in `ALIAS_LANG` for the target language, (b) exactly in the language's set list (`MCPOptimization/data/sets.csv`), (c) through the English `ALIAS` table:
 
 | TCG Collector | CollectHolo |
 |---|---|
@@ -65,5 +65,5 @@ English en, German de, French fr, Italian it, Spanish es, Portuguese pt, Dutch n
 
 ## Graded slabs
 `graded.json` lists company, grade, card id, quantity. Create them with `gradingDefinitionId` (ids in
-`../../MPCoptimization/references/collectholo-ids-and-variants.md`) on an order line or `manage_holding add grading_definition_id`.
+`../../MCPOptimization/references/collectholo-ids-and-variants.md`) on an order line or `manage_holding add grading_definition_id`.
 The cost of a slab is not in the CSV.

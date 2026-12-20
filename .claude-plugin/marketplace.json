@@ -12,7 +12,7 @@
     {
       "name": "CollectHoloImports",
       "source": "./plugins/CollectHoloImports",
-      "description": "Import, recognise and analyse trading cards through the CollectHolo MCP with the fewest possible calls. Skills: MPCoptimization (MCP usage) and TCGCollectorImport (TCG Collector CSV).",
+      "description": "Import, recognise and analyse trading cards through the CollectHolo MCP with the fewest possible calls. Skills: MCPOptimization (MCP usage) and TCGCollectorImport (TCG Collector CSV).",
       "version": "0.2.1",
       "author": { "name": "shimon893" },
       "category": "productivity",

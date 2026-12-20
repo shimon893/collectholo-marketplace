@@ -5,10 +5,10 @@ It does not register its own MCP server; it uses the CollectHolo connector added
 
 | Skill | Role |
 |---|---|
-| **MPCoptimization** | MCP know-how: limits, batching, validation, bulk write pipeline, recognition, analysis, safety (app-agnostic) |
-| **TCGCollectorImport** | Import TCG Collector CSV exports (collection, notes) offline-first, then via the MPCoptimization pipeline |
+| **MCPOptimization** | MCP know-how: limits, batching, validation, bulk write pipeline, recognition, analysis, safety (app-agnostic) |
+| **TCGCollectorImport** | Import TCG Collector CSV exports (collection, notes) offline-first, then via the MCPOptimization pipeline |
 
-More importer skills (one per source app) are planned; each keeps its own file format and naming rules and reuses `MPCoptimization`.
+More importer skills (one per source app) are planned; each keeps its own file format and naming rules and reuses `MCPOptimization`.
 
 Setup: add the CollectHolo connector in claude.ai (Settings > Connectors), then install this plugin from the marketplace.
 Privacy: the plugin only talks to `www.collectholo.com` through the MCP you sign in to; the bundled scripts run locally and send nothing anywhere.
@@ -47,7 +47,7 @@ Test: 22 parallel `list_holdings` -> 15 accepted, 7 rejected. The hourly and dai
 | `catalog_lists sets` | - | large (hundreds of sets, saved to a file) |
 | DIY Mastersets per account | 20 | |
 
-Full table, token costs and planning formulas: [`skills/MPCoptimization/references/limits.md`](skills/MPCoptimization/references/limits.md).
+Full table, token costs and planning formulas: [`skills/MCPOptimization/references/limits.md`](skills/MCPOptimization/references/limits.md).
 
 ### What this means
 - **Best bulk-add path** = `manage_order` (create 100 lines) -> `list_orders` (get line ids) -> `manage_order confirm` (100 lines): **3 calls per 100 cards** versus 100 calls with `manage_holding`. A 6,900-unit collection is ~220 calls; single adds would exceed the 500/hour cap after 500 cards.

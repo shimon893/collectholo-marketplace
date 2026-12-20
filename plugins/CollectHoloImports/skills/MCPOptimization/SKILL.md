@@ -1,9 +1,9 @@
 ---
-name: MPCoptimization
+name: MCPOptimization
 description: Use for ANY task that touches the CollectHolo MCP (https://www.collectholo.com/api/mcp) - bulk-adding cards from any source, recognising/matching many cards, checking prices, analysing a collection or portfolio, tracking wants/missing cards, or editing holdings. Plans the cheapest sequence of MCP calls under the rate limits (50/min, 500/hr, 2000/day; 20/min for portfolio and price tools) and the per-tool item caps, so the maximum number of cards is checked and added per call. App-agnostic: file-format specifics (e.g. TCG Collector CSVs) live in the importer skills. Load it BEFORE the first CollectHolo tool call.
 ---
 
-# MPCoptimization - get the most out of the CollectHolo MCP
+# MCPOptimization - get the most out of the CollectHolo MCP
 
 The MCP is cheap to read and cheap to write **if you batch**, and very expensive if you go card by card.
 Plan the whole job first, then spend calls. Detailed numbers: `references/limits.md`.
