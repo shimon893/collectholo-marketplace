@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "collectholo": {
-      "type": "http",
-      "url": "https://www.collectholo.com/api/mcp"
-    }
-  }
-}
