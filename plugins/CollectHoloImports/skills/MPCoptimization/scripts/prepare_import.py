@@ -131,6 +131,12 @@ ALIAS_LANG = {
     ("zh-hant", "mega evolution promos"): "m-p traditional chinese promos",
     ("zh-hant", "sword & shield promos"): "s-p traditional chinese promos",
     ("zh-hant", "sun & moon promos"): "sm-p traditional chinese promos",
+    ("ja", "sun collection"): "collection sun",
+    ("ja", "trainer battle decks"): "brock & misty trainer battle decks",
+    ("zh", "primordial arts (overgrow)"): "primordial arts (flourish)",
+    # sets whose id is missing from catalog_lists: "id:<setId>" (checked with the masterset preview, which echoes setName)
+    ("zh", "start deck 100"): "id:CS4DaC",
+    ("zh", "sword & shield promos"): "id:PROMO3",
 }
 
 
@@ -150,7 +156,10 @@ def find_set(sets, name, set_lang):
     # per-language alias first, then the exact name in the target language, then the (English) alias
     candidates = []
     if (set_lang, key) in ALIAS_LANG:
-        candidates.append(ALIAS_LANG[(set_lang, key)])
+        forced = ALIAS_LANG[(set_lang, key)]
+        if forced.startswith("id:"):
+            return forced[3:], None
+        candidates.append(forced)
     candidates.append(key)
     candidates.append(ALIAS.get(key, key).lower())
     if candidates[-1].startswith("ex "):
@@ -227,14 +236,21 @@ def main():
             miss(r, "not-writable-via-mcp (%s)" % lang); continue
         set_lang, suffix, catalog, keep_pad = CATALOG[lang]
 
+        keep_pad_row = keep_pad
         set_id, why = find_set(sets, r["Expansion"], set_lang)
+        if not set_id and lang == "zh-hant":
+            # some Traditional Chinese prints live under the Japanese set ids (sv2a_ja-175-ZHT)
+            set_id, why2 = find_set(sets, r["Expansion"], "ja")
+            keep_pad_row = False
+            if not set_id:
+                why = why2 if why2.startswith("ambiguous") else why
         if not set_id:
             miss(r, why); continue
 
         num = r["Card number"].split("/")[0].strip()
         if not num:
             miss(r, "no-card-number"); continue
-        if num.isdigit() and not keep_pad:
+        if num.isdigit() and not keep_pad_row:
             num = str(int(num))
         gem = re.fullmatch(r"(\d\d)(\d\d)", num)
         if gem and lang == "zh" and set_id.startswith("CBB"):   # Gem Pack: "0301/07" -> "03-01"
@@ -306,6 +322,10 @@ def main():
                 alt = {"normal": "unlimited", "unlimited": "normal"}.get(v)
                 if v == "holofoil" and set(vl) == {"normal"}:
                     alt = "normal"          # the card's only print: the CSV's "Normal Holo" is that print
+                if v == "reverseHolofoil":
+                    named = [x for x in vl if x.endswith("ReverseHolofoil")]
+                    if len(named) == 1:
+                        alt = named[0]      # e.g. Chinese energyReverseHolofoil
                 if alt in vl:
                     corrections.append({"externalProductId": line["externalProductId"], "from": v, "to": alt})
                     line["variantKindCode"] = v = alt; fixed += 1
@@ -386,3 +406,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

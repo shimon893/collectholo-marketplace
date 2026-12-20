@@ -1,4 +1,4 @@
-# To do, changes and notes
+﻿# To do, changes and notes
 
 Working list for the CollectHoloImports plugin. Newest information first. Everything here was learned
 while testing against the sandbox portfolio **Test** with the Psyduck sample data.
@@ -10,36 +10,33 @@ while testing against the sandbox portfolio **Test** with the Psyduck sample dat
 | `e7a2563` | Marketplace + plugin + skill `MPCoptimization`, limits documented, PowerShell importer |
 | `8dce9e0` | Importer ported to Python, PRO features tested (costs, unconfirm, cancel/delete, sealed, graded, wishlist, mastersets), docs updated |
 | `92c94e5` | JA / KO / ZH / ZH-Hant import (`data/sets.csv`, per-catalog validation files, `--variants` catalog check, `corrections.csv`); live import of 61 lines / 76 cards into Test |
-| next | Per-language set aliases (`ALIAS_LANG`), fix: an exact name in another language no longer blocks the English alias; this file |
+| `25da751` | Per-language set aliases, alias-order fix, this file |
+| next | Verified aliases live (+14 cards), `ALIAS_LANG` `id:` overrides, zh-Hant fallback to JA ids, reverse-holo fix, `build_confirm.py`, notes finding |
 
 ## Open items (priority order)
 
-1. **Verify the newest alias mappings live.** `ALIAS_LANG` and the alias-order fix mapped 10 more Psyduck lines
-   (296 lines now, was 286). They are guesses until checked: Shining Synergy (Shower) = (Bath), Trainer's Pokemon Happy Set,
-   zh-Hant promo sets, Scarlet & Violet 151 for Japanese. Run `diy_masterset_lookup kind=cards` for those cards, pass the
-   result with `--variants`, then import into Test.
-2. **Still unmapped (24 groups, about 35 rows for Psyduck).** Need a manual or `search_cards` lookup:
-   - Korean/zh-Hant prints of English-only sets (Ascended Heroes, Destined Rivals, Astral Radiance, Evolving Skies, Unified Minds):
-     probably no such catalog set. Check `search_cards lang=ko`.
-   - `Scarlet & Violet 151` (zh, zh-Hant) and `Collect 151` (151C1-C4 are four different sets: pick by card number).
-   - `Primordial Arts (Overgrow)`, `Detective Pikachu Movie Special Pack`, `Sun Collection`, `Trainer Battle Decks`,
-     `Miscellaneous Decks/Promos`, `Team Rocket` (ja), `Start Deck 100` (zh), `Sword & Shield Promos` (zh),
-     `Golduck BREAK + Palkia-EX Battle Deck` (ko), McDonald's 2018 (French), Topps Series 1.
-3. **Variant-unmapped rows**: `Expansion Stamp Holo`, `Detective Pikachu Stamp`, `Jumbo Size`, `1999-2000 Copyright`,
-   `Normal (Mewtwo 16)`. Add codes once the real `variantKindCode` is known from `diy_masterset_lookup`.
-4. **Five lines held back from the live non-English import** because no catalog data was fetched:
-   `xyf_ja-1`, and Korean `sv9a_ja-22`, `sv9a_ja-71`, `swsh10p_ja-16`, `swsh6k_ja-9`.
-5. **Notes import**: the notes CSV is only attachable through `manage_holding add note=` (one card per call) or
-   `manage_transaction update_purchase notes`. Not tested at scale; consider only importing notes for high-value cards.
-6. **Rate limits not exhausted**: the hourly (500) and daily (2000) limits were never approached, and it is unknown whether
-   write calls count toward the 50/min cap. Test with a controlled loop of cheap reads.
-7. **Other games** (One Piece, Lorcana, ...) share the tools but the script is Pokemon-only.
-8. **Condition mapping** (NM, LP, MP -> Played, HP and Damaged -> Poor) is a judgement call. Ask the user once.
-9. **Large-collection run**: the full 8,512-row CSV gives 8,136 lines in about 517 MCP calls (about 12 minutes at 50/min,
-   but `list_orders` costs about 250 tokens per line). Consider a streaming helper that writes `confirmLines` for the
-   `list_orders` output so the model does not retype 100 ids.
-10. **Plugin hygiene**: `claude plugin validate` warns about the CamelCase plugin name and a missing icon / privacy URL.
+Done in this round (2026-12-20): items 1-6 of the previous list.
+1. Alias mappings verified live (14 lines, one preview + one import). Two guesses were wrong and dropped.
+2. Resolved by card number via `diy_masterset_lookup`: Sun Collection (`sm1s_ja-12`), Trainer Battle Decks (`smk_ja-1`),
+   Primordial Arts Overgrow (`CS3aC-024`), Start Deck 100 zh (`CS4DaC-076`), S&S promos zh (`PROMO3-189`), SV151 zh-Hant (`sv2a_ja-175-ZHT`), BW promos (`bwp_ja-167`).
+3. Variants: `Normal Holo` on a card with one print -> 
+ormal`; `Reverse Holo` -> the single named reverse variant. Stamps etc. still open (below).
+4. The five held-back lines were verified by lookup and imported earlier in the round.
+5. Notes tested (see notes). Rate limits: 12 rapid reads fine. Other games: search works, script not ported.
+6. `scripts/build_confirm.py` added.
 
+Still open:
+- **Unmapped Psyduck rows (about 40)**: Collect 151 zh (4 sets 151C1-C4 all have `054`: ask the user which box), SV151 zh (`151C-054`?), Ascended Heroes / Destined Rivals /
+  Astral Radiance / Evolving Skies ko and Unified Minds zh/zh-Hant (no such catalog set: try `search_cards lang=ko`), Detective Pikachu Movie Special Pack ko
+  (maybe `smp2_ja-9/10` but variants differ), Golduck deck ko (not available in ko), Team Rocket ja and 6 old ja cards without a number
+  (
+eo4_ja-26`, `base3_ja-10`, `gym1_ja-21`, `hcg_ja-1`...: need a name+set lookup), McDonald's 2018 FR, Topps Series 1, zh SV promo 479 (Mirror Reverse Holo).
+- **Variant codes still unknown**: `Expansion Stamp Holo`, `Detective Pikachu Stamp`, `Jumbo Size`, `1999-2000 Copyright`, `Normal (Mewtwo 16)`, zh `Normal (Gyarados [1])` (guideNumber1?).
+- `list_orders` still returns every line (about 250 tokens each); only the confirm payload got shorter. Ask for a server-side filter if CollectHolo adds one.
+- Hourly (500) and daily (2000) limits never exhausted; whether writes count towards 50/min unknown.
+- Port the importer to other games (ids `op-OP13-001`, `lor-...`, variants `op-parallelFoil`, `lor-foil`).
+- Ask the user once to confirm the condition mapping (HP/Damaged -> Poor, MP -> Played).
+- Plugin hygiene: CamelCase name warning, icon / privacy URL.
 ## Manual clean-up for the user
 
 - Delete the test wishlist entry (Psyduck sv3pt5-54, reverse holo, wishlist "Main"): the MCP has no remove tool.
@@ -58,3 +55,4 @@ while testing against the sandbox portfolio **Test** with the Psyduck sample dat
 - Old Japanese sets may use ids that do not equal the printed number (`base3_ja-10` is card 54).
 - Several prints have no price yet (shown with `priceNote`); they still import correctly.
 - Never commit personal exports: `sample_data/`, `out/` and CSVs are in `.gitignore`. Commits use the GitHub no-reply address.
+
