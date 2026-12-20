@@ -1,0 +1,22 @@
+{
+  "name": "collectholo-marketplace",
+  "owner": {
+    "name": "shimon893",
+    "url": "https://github.com/shimon893"
+  },
+  "metadata": {
+    "description": "Plugins for using CollectHolo (trading card collection tracker) with AI",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "CollectHoloImports",
+      "source": "./plugins/CollectHoloImports",
+      "description": "Import, recognise and analyse trading cards through the CollectHolo MCP with the fewest possible calls. Includes the MPCoptimization skill.",
+      "version": "0.1.0",
+      "author": { "name": "shimon893" },
+      "category": "productivity",
+      "keywords": ["collectholo", "pokemon", "tcg", "mcp", "import", "collection"]
+    }
+  ]
+}

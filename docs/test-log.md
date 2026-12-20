@@ -1,0 +1,43 @@
+# Test log - 2026-12-20
+
+Scope: everything about Psyduck from a TCGCollector export (collection CSV + notes CSV), written only into a sandbox portfolio named `Test`
+(created empty in the CollectHolo app: no MCP tool creates portfolios). Other portfolios were only read.
+Identifiers (portfolio, order, holding ids) are deliberately omitted.
+
+## Input
+- Collection CSV: 8,512 rows total, 395 matching "Psyduck" (424 units, 78 expansions, 13 languages, 5 regions, 46 with notes).
+- Lists CSV: `Pokedex` 76 rows, `Psyducks` 239, `Wishlist` 273 (Psyduck-related rows).
+
+## Results
+
+| # | Test | Result |
+|---|---|---|
+| 1 | `search_cards pageSize=250` / `251` | 250 accepted, 251 rejected by schema. "Psyduck" -> 118 prints in 1 call |
+| 2 | `resolve_order_lines` 26 lines / 25 lines | 26 rejected. 25 OK; 3 of 25 top candidates wrong (EX Holon Phantoms -> booster box, EX Sandstorm -> Sandygast, "Scarlet & Violet 151" -> Chinese cards) |
+| 3 | `manage_order create` dry run | Writes nothing; does not echo variant/condition |
+| 4 | `manage_order create` with variant `1stEdition` | Whole call fails: `Could not create the order lines.` |
+| 5 | Same lines minus the bad one, then `add_line` per line | Bisect works; `firstEdition` is the right code |
+| 6 | `confirm` 5 lines incl. a partial (1 of 2) | OK; condition `Lightly Played` -> `Light Played`; German card named "Enton" |
+| 7 | **49-line order** in one create call + 49-line confirm | OK in 2 calls (+1 `list_orders`, ~12k tokens) |
+| 8 | Probe order: fake id, `cosmosHolofoil`, `firstEdition` on a modern card | **All accepted**. Unavailable language -> clear error with `availableLanguages`. Probe order deleted |
+| 9 | Graded: PSA 9 + CGC 9 lines with `gradingDefinitionId` | OK -> `bucket: graded`, `grade: "PSA 9 MINT"`; `list_orders` does not show the grade |
+| 10 | `manage_holding add` on an existing line | Merges (`is_new:false`, qty 1 -> 3) |
+| 11 | `manage_holding add` with `1stEdition` | Fails with generic error (same as #4) |
+| 12 | `update` quantity/condition, `set_manual_price`, `add_sale`, `remove` | All OK. Raising quantity records a 0-cost "Inventory adjustment" purchase (excluded from cost basis) |
+| 13 | `manage_holding update note=` | Rejected; note only accepted on `add` (stored on the purchase) |
+| 14 | 22 parallel `list_holdings` | 15 OK, 7 rejected with `retryAfterSeconds` and scope `mcp_valuation_user_1m` |
+| 15 | `portfolio_breakdown` (set / top_holdings), `portfolio_analytics` (per_set / value_history), `portfolio_summary` | Breakdown can be scoped to a portfolio; analytics and summary are account-wide |
+| 16 | `list_holdings limit=1 collectionId=...` | Header already contains total count/quantity/value |
+| 17 | `get_card_price history_days=30` | ~7k tokens; 20/min and 1000/day bucket |
+| 18 | `catalog_lists sets` | 240 EN sets in one call; derived ids matched live ids for 36/36 Psyduck cards |
+| 19 | Masterset `preview` with rule `pokemon=54` | 72 slots / 39 cards (any language, EN) with owned flags across all portfolios, nothing saved |
+| 20 | Masterset `preview` with `manualTargets` incl. a fake id | Fake id silently dropped -> `totalCards` is an id validator; `firstSlots` capped at 20 |
+| 21 | Masterset `save` -> `add_cards` (4 cards incl. a fake) -> `delete` | OK; `changes.added` counts the fake, `totalCards` does not. Temp masterset deleted |
+| 22 | `graded_lookup definitions` | 469 rows / 86 KB, no filter |
+| 23 | `scripts/prepare-import.ps1` on the full 8,512-row CSV | ~2 s, 6,762 order lines / 6,937 units in 68 batches of 100, est. 225 MCP calls; 149 International rows unmapped with reasons (exotic variants, sets without ids). Psyduck only: 219 lines, 39 distinct ids, est. 17 calls |
+
+## Not tested (documented from schemas only)
+- `add_to_wishlist` (irreversible - no remove tool), `manage_transaction add_cost/update_cost/delete_cost` (PRO), `unconfirm`, `cancel`.
+- `sealed_lookup`, `graded_lookup price / psa_pop`, `diy_masterset_lookup`.
+- Importing Japanese / Korean / Chinese prints (ids not derivable offline), exotic variants (stamps, prerelease...).
+- Hourly (500) and daily (2000) limits - not approached (about 120 MCP calls in the whole session).

@@ -1,0 +1,6 @@
+# personal collection exports and generated output - never commit
+sample_data/
+out/
+*.csv
+!plugins/*/skills/*/data/*.csv
+.claude/settings.local.json
