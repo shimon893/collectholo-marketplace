@@ -7,6 +7,7 @@ It does not register its own MCP server; it uses the CollectHolo connector added
 |---|---|
 | **MCPOptimization** | MCP know-how: limits, batching, validation, bulk write pipeline, recognition, analysis, safety (app-agnostic) |
 | **TCGCollectorImport** | Import TCG Collector CSV exports (collection, notes) offline-first, then via the MCPOptimization pipeline |
+| **PortfolioReportExport** | Build a single-file HTML report (insights + breakdowns) of one portfolio; output folder chosen by the user |
 
 More importer skills (one per source app) are planned; each keeps its own file format and naming rules and reuses `MCPOptimization`.
 

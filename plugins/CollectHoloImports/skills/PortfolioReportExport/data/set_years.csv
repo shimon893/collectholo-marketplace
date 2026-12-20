@@ -1,0 +1,164 @@
+id,year,era
+base1,1999,WOTC
+base2,1999,WOTC
+base3,1999,WOTC
+base4,2000,WOTC
+base5,2000,WOTC
+base6,2002,WOTC
+basep,1999,WOTC
+gym1,2000,WOTC
+gym2,2000,WOTC
+neo1,2000,WOTC
+neo2,2001,WOTC
+neo3,2001,WOTC
+neo4,2002,WOTC
+si1,2001,WOTC
+ecard1,2002,e-Card
+ecard2,2003,e-Card
+ecard3,2003,e-Card
+ecard2_ja,2002,e-Card
+adv2_ja,2003,EX / ADV
+np,2003,EX / ADV
+ex1,2003,EX / ADV
+ex2,2003,EX / ADV
+ex3,2003,EX / ADV
+ex4,2004,EX / ADV
+ex5,2004,EX / ADV
+ex6,2004,EX / ADV
+ex7,2004,EX / ADV
+ex8,2005,EX / ADV
+ex9,2005,EX / ADV
+ex10,2005,EX / ADV
+ex11,2005,EX / ADV
+ex12,2006,EX / ADV
+ex13,2006,EX / ADV
+ex14,2006,EX / ADV
+ex15,2006,EX / ADV
+ex16,2007,EX / ADV
+dp1,2007,DP / Pt / HGSS
+dp2,2007,DP / Pt / HGSS
+dp3,2008,DP / Pt / HGSS
+dp4,2008,DP / Pt / HGSS
+dp5,2008,DP / Pt / HGSS
+dp6,2009,DP / Pt / HGSS
+dp7,2009,DP / Pt / HGSS
+dpp,2007,DP / Pt / HGSS
+pl1,2009,DP / Pt / HGSS
+pl2,2009,DP / Pt / HGSS
+pl3,2009,DP / Pt / HGSS
+pl4,2009,DP / Pt / HGSS
+pt1_ja,2008,DP / Pt / HGSS
+l3_ja,2009,DP / Pt / HGSS
+hgss1,2010,DP / Pt / HGSS
+hgss2,2010,DP / Pt / HGSS
+hgss3,2010,DP / Pt / HGSS
+hgss4,2010,DP / Pt / HGSS
+hsp,2010,DP / Pt / HGSS
+col1,2011,DP / Pt / HGSS
+bw1,2011,Black & White
+bw2,2011,Black & White
+bw3,2011,Black & White
+bw4,2012,Black & White
+bw5,2012,Black & White
+bw6,2012,Black & White
+bw7,2012,Black & White
+bw8,2013,Black & White
+bw9,2013,Black & White
+bw10,2013,Black & White
+bw11,2013,Black & White
+bwp,2011,Black & White
+bwp_ja,2011,Black & White
+bw6c_ja,2013,Black & White
+kld_ja,2012,Black & White
+xy0,2014,XY
+xy1,2014,XY
+xy2,2014,XY
+xy3,2014,XY
+xy4,2014,XY
+xy5,2015,XY
+xy6,2015,XY
+xy7,2015,XY
+xy8,2015,XY
+xy9,2015,XY
+xy10,2015,XY
+xy11,2016,XY
+xy12,2016,XY
+xyp,2013,XY
+xyf_ja,2015,XY
+g1,2016,XY
+sm1,2017,Sun & Moon
+sm2,2017,Sun & Moon
+sm3,2017,Sun & Moon
+sm35,2017,Sun & Moon
+sm4,2017,Sun & Moon
+sm5,2018,Sun & Moon
+sm6,2018,Sun & Moon
+sm7,2018,Sun & Moon
+sm75,2018,Sun & Moon
+sm8,2018,Sun & Moon
+sm9,2019,Sun & Moon
+sm10,2019,Sun & Moon
+sm115,2019,Sun & Moon
+sm11,2019,Sun & Moon
+sm12,2019,Sun & Moon
+smp,2017,Sun & Moon
+mcd18,2018,Sun & Moon
+det1,2019,Sun & Moon
+smp2_ja,2019,Sun & Moon
+sm1s_ja,2016,Sun & Moon
+sm9_ja,2019,Sun & Moon
+sm11_ja,2019,Sun & Moon
+sm11a_ja,2019,Sun & Moon
+swsh1,2020,Sword & Shield
+swsh2,2020,Sword & Shield
+swsh3,2020,Sword & Shield
+swsh35,2020,Sword & Shield
+swsh4,2020,Sword & Shield
+swsh45,2021,Sword & Shield
+swsh45sv,2021,Sword & Shield
+swsh5,2021,Sword & Shield
+swsh6,2021,Sword & Shield
+swsh7,2021,Sword & Shield
+swsh8,2021,Sword & Shield
+cel25,2021,Sword & Shield
+swsh9,2022,Sword & Shield
+swsh9tg,2022,Sword & Shield
+swsh10,2022,Sword & Shield
+swsh10tg,2022,Sword & Shield
+swsh11,2022,Sword & Shield
+swsh11tg,2022,Sword & Shield
+swsh12,2022,Sword & Shield
+swsh12pt5,2023,Sword & Shield
+swsh12pt5gg,2023,Sword & Shield
+swshp,2019,Sword & Shield
+swsh6k_ja,2021,Sword & Shield
+swsh10p_ja,2022,Sword & Shield
+sv1,2023,Scarlet & Violet
+sv2,2023,Scarlet & Violet
+sv3,2023,Scarlet & Violet
+sv3pt5,2023,Scarlet & Violet
+sv4,2023,Scarlet & Violet
+sv4pt5,2024,Scarlet & Violet
+sv5,2024,Scarlet & Violet
+sv6,2024,Scarlet & Violet
+sv6pt5,2024,Scarlet & Violet
+sv7,2024,Scarlet & Violet
+sv8,2024,Scarlet & Violet
+sv8pt5,2025,Scarlet & Violet
+sv9,2025,Scarlet & Violet
+sv10,2025,Scarlet & Violet
+zsv10pt5,2025,Scarlet & Violet
+rsv10pt5,2025,Scarlet & Violet
+svp,2023,Scarlet & Violet
+svp_ja,2023,Scarlet & Violet
+sv2a_ja,2023,Scarlet & Violet
+sv9a_ja,2025,Scarlet & Violet
+me1,2025,Mega Evolution
+me2,2025,Mega Evolution
+me2pt5,2026,Mega Evolution
+me3,2026,Mega Evolution
+me4,2026,Mega Evolution
+me5,2026,Mega Evolution
+me6,2026,Mega Evolution
+mep,2025,Mega Evolution
+m2a_ja,2025,Mega Evolution

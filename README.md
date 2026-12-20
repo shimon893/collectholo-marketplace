@@ -11,6 +11,7 @@ Plugins that make AI assistants good at [CollectHolo](https://www.collectholo.co
 |---|---|---|
 | **CollectHoloImports** | `MCPOptimization` | How to use the CollectHolo MCP efficiently: rate limits, per-tool item caps, cheapest call plans, bulk write pipeline, card recognition, collection analysis, safety. App-agnostic. |
 | | `TCGCollectorImport` | Import a [TCG Collector](https://www.tcgcollector.com) CSV export (collection or notes) - any Pokémon, any language CollectHolo can write - offline conversion to validated order batches, then hands over to `MCPOptimization`. |
+| | `PortfolioReportExport` | One portfolio -> one shareable HTML report (insights; by language, era/year, set, print, variant, price tier; top holdings). Asks where to save it. |
 | | *(more importers later)* | One skill per source app, each with its own file format, naming and quirks. |
 
 The plugin also registers the MCP server `collectholo` (HTTP).
@@ -30,7 +31,7 @@ The plugin also registers the MCP server `collectholo` (HTTP).
 The plugin does **not** bundle an MCP server. Connect the CollectHolo MCP as a connector in claude.ai (Settings > Connectors); the plugin's skills use that connection (tools named `mcp__claude_ai_Collectholo_MCP__*`). Some tools are PRO features.
 If you installed an older version that showed a `plugin:CollectHoloImports:collectholo` MCP, update/reinstall the plugin to remove it.
 Local checkout: `/plugin marketplace add C:\path\to\collectholo-marketplace`. Validate manifests: `claude plugin validate .`
-Skills trigger automatically; explicit names are `CollectHoloImports:MCPOptimization` and `CollectHoloImports:TCGCollectorImport`.
+Skills trigger automatically; explicit names are `CollectHoloImports:MCPOptimization` `CollectHoloImports:TCGCollectorImport` and `CollectHoloImports:PortfolioReportExport`.
 
 ## Using it
 - "Import my TCG Collector export `tcgcollector-collection-....csv` into my portfolio *X*" -> `TCGCollectorImport` (+ `MCPOptimization`).
@@ -57,6 +58,11 @@ plugins/CollectHoloImports/
       scripts/prepare_import.py                        offline CSV -> order batches + validation chunks (0 MCP calls)
       references/tcgcollector-mapping.md               columns, set aliases, variants, conditions
       references/unmapped-playbook.md                  what to do with every unmapped reason
+    PortfolioReportExport/                             --- portfolio report ---
+      SKILL.md                                         workflow: holdings pages -> one HTML file
+      scripts/build_report.py                          holdings JSON -> self-contained HTML (0 MCP calls)
+      data/set_years.csv                               set id -> release year / era (best effort)
+      references/mcp-extraction.md                     what each portfolio tool returns, extension ideas
 ```
 
 ## Adding an importer for another app

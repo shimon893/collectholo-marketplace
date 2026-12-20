@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Plugins for using CollectHolo (trading card collection tracker) with AI",
-    "version": "0.2.1"
+    "version": "0.3.0"
   },
   "plugins": [
     {
       "name": "CollectHoloImports",
       "source": "./plugins/CollectHoloImports",
-      "description": "Import, recognise and analyse trading cards through the CollectHolo MCP with the fewest possible calls. Skills: MCPOptimization (MCP usage) and TCGCollectorImport (TCG Collector CSV).",
-      "version": "0.2.1",
+      "description": "Import, recognise and analyse trading cards through the CollectHolo MCP with the fewest possible calls. Skills: MCPOptimization (MCP usage), TCGCollectorImport (TCG Collector CSV) and PortfolioReportExport (HTML portfolio report).",
+      "version": "0.3.0",
       "author": { "name": "shimon893" },
       "category": "productivity",
       "keywords": ["collectholo", "pokemon", "tcg", "mcp", "import", "collection"]
