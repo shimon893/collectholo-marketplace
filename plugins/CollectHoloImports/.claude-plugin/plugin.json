@@ -1,6 +1,6 @@
 {
   "name": "CollectHoloImports",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Import, recognise and analyse trading cards through the CollectHolo MCP with the fewest possible calls (rate-limit aware, batch-first).",
   "author": { "name": "shimon893", "url": "https://github.com/shimon893" },
   "homepage": "https://github.com/shimon893/collectholo-marketplace",

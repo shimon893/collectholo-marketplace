@@ -27,7 +27,8 @@ The plugin also registers the MCP server `collectholo` (HTTP).
 /plugin install CollectHoloImports@collectholo-marketplace
 ```
 
-Sign in to CollectHolo the first time via `/mcp` (the MCP needs a CollectHolo account; some tools are PRO features).
+The plugin does **not** bundle an MCP server. Connect the CollectHolo MCP as a connector in claude.ai (Settings > Connectors); the plugin's skills use that connection (tools named `mcp__claude_ai_Collectholo_MCP__*`). Some tools are PRO features.
+If you installed an older version that showed a `plugin:CollectHoloImports:collectholo` MCP, update/reinstall the plugin to remove it.
 Local checkout: `/plugin marketplace add C:\path\to\collectholo-marketplace`. Validate manifests: `claude plugin validate .`
 Skills trigger automatically; explicit names are `CollectHoloImports:MPCoptimization` and `CollectHoloImports:TCGCollectorImport`.
 
@@ -42,7 +43,6 @@ Skills trigger automatically; explicit names are `CollectHoloImports:MPCoptimiza
 .claude-plugin/marketplace.json                        marketplace catalog
 plugins/CollectHoloImports/
   .claude-plugin/plugin.json                           plugin manifest
-  .mcp.json                                            collectholo MCP server (http)
   README.md                                            plugin documentation: limits, item caps, surprises
   skills/
     MPCoptimization/                                   --- MCP usage ---

@@ -1,7 +1,7 @@
 # CollectHoloImports
 
 Claude Code plugin for working with the CollectHolo MCP (`https://www.collectholo.com/api/mcp`) without burning its rate limits.
-It registers the `collectholo` MCP server and ships:
+It does not register its own MCP server; it uses the CollectHolo connector added in claude.ai. It ships:
 
 | Skill | Role |
 |---|---|
@@ -10,7 +10,7 @@ It registers the `collectholo` MCP server and ships:
 
 More importer skills (one per source app) are planned; each keeps its own file format and naming rules and reuses `MPCoptimization`.
 
-Setup: install from the marketplace and sign in to CollectHolo through `/mcp`.
+Setup: add the CollectHolo connector in claude.ai (Settings > Connectors), then install this plugin from the marketplace.
 Privacy: the plugin only talks to `www.collectholo.com` through the MCP you sign in to; the bundled scripts run locally and send nothing anywhere.
 
 ---
